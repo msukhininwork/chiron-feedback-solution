@@ -1,0 +1,58 @@
+{
+  "_note": "Вигаданий профіль для тестового. Реальні дані підтягуються з внутрішньої бази KSE / Moodle MCP.",
+  "teacher": {
+    "id": "T-01",
+    "field": "Нейронауки / CS",
+    "years_teaching": 6,
+    "discipline": {
+      "biglan_hard": 0.8,
+      "biglan_applied": 0.5,
+      "biglan_life": 0.7
+    }
+  },
+  "course": {
+    "code": "ChironTest1",
+    "title": "Neural Computer Science",
+    "level": "BA, 3 рік",
+    "language": "uk/en",
+    "ects": 6.0,
+    "hours_per_credit": 30,
+    "weeks": 13,
+    "contact_hours_per_week": 4,
+    "students": 24,
+    "tas": 1,
+    "defense": {
+      "sessions_per_week": 2,
+      "minutes_per_session": 80
+    },
+    "compute": "CPU-ноутбуки студентів, без GPU",
+    "ai_policy": "AIAS-4 (AI для виконання, власна перевірка обов'язкова)"
+  },
+  "preferences": {
+    "chiron_principle_weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7
+    },
+    "agent_weights": {
+      "workload": 1.2,
+      "structure": 1,
+      "chain": 1,
+      "quality": 1,
+      "integrity": 1,
+      "engagement": 1
+    }
+  },
+  "history": {
+    "overrides": [],
+    "feedback": {
+      "approved": 0,
+      "declined": 0,
+      "revised": 0,
+      "rejected_changes": 0,
+      "clarified": 0
+    }
+  }
+}

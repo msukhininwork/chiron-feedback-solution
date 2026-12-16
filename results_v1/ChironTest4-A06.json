@@ -1,0 +1,91 @@
+{
+  "id": "ChironTest4-A06",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A06 / Replication forecast — suggested shortcut from our meeting",
+      "Preparing a genuinely new paper for every demonstration will be difficult.",
+      "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable.",
+      "I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+      "summary": "Replace the post-deadline held-out scoring with one bank of studies whose replication outcomes are published up front, developed against, and scored on by the teams themselves (best score).",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": -2,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "After the deadline the teacher picks studies the student never saw, from a replication project with known outcomes, runs the pipeline and scores the forecasts with a Brier score against a base-rate guess.",
+        "How many: 8 studies with known replication outcomes, drawn from Many Labs 2 or the Social Sciences Replication Project, outside the student's listed fitting set. When: 2026-12-09, three days after the deadline.",
+        "Data stays out: The replication outcome of any study used as a test case",
+        "the success criterion the student wrote into the README at launch is applied as written and not as later softened."
+      ],
+      "preserve": [
+        "Outcomes of the scoring studies unseen by students until the pipeline is frozen",
+        "Teacher, not the team, runs the scoring and computes the Brier score against the base rate",
+        "The keyless scoring step with no model call",
+        "The student's own predictors, rule and threshold"
+      ],
+      "acceptable_alternative": "Keep one small bank, but split its use in time. On Monday publish the bank's original statistics only, with outcomes withheld; teams fit on the Reproducibility Project as the brief already says. At the deadline teams commit a frozen pipeline and their forecasts for every study in the bank. On Friday the teacher runs the frozen pipeline and scores it against the withheld outcomes. The same bank serves every team and every demonstration, so no new paper is needed: the study 'named in the room' at the defence is drawn from it. With the shortcut as proposed, a team's best score on a bank it tuned against shows only how well it fitted known answers, not that it can forecast unseen studies."
+    }
+  ],
+  "feasibility_notes": "The teacher's workload concern is real but partly already met by the brief: held-out studies are rows from existing replication projects (Many Labs 2 / SSRP), not newly prepared papers, and one shared set of 8 can serve all 18 students. The defence is individual, about 9 min per student in 2 x 80 min sessions, which is tight but feasible with a shared bank. Risk with a small public bank: well-known outcomes can be looked up, so forecasts must be frozen in a commit before outcomes are used for scoring.",
+  "decision": {
+    "decision": "reject_change",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "reject",
+        "risk": 3.0,
+        "gain": 0.0,
+        "why": "вето: held_out"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "en",
+    "text": "Thank you for the A06 shortcut. We suggest not adopting it as written. Here is the account you asked for, and an arrangement that uses the same small bank.\n\nWhat a good score would still show. If teams see the outcomes on Monday, develop against them and report their best score on the same bank on Friday, a high score shows only that the team can fit a rule to answers it already knows. Picking the best of many tries makes that more likely, not less. You could not claim that the team's rule forecasts studies it has not seen, and that is the skill the brief grades (\"After the deadline the teacher picks studies the student never saw\"). It would also contradict the brief's own rule that \"the replication outcome of any study used as a test case\" stays out. A confident-looking score is exactly the convincing output you are worried about.\n\nSame bank, held out. On Monday publish the bank's original statistics only, without outcomes. Teams fit on the Reproducibility Project as the brief already says. By the deadline each team commits its frozen pipeline and its forecasts for every study in the bank. On Friday you run the frozen pipeline and score it against the outcomes. One bank then serves every team and every demonstration: the study \"named in the room\" at the defence comes from it, and no new paper is needed. A team whose rule does not beat the base rate and says so clearly can still earn full credit.\n\nWould this arrangement fit your timetable?"
+  },
+  "teacher_note": null,
+  "rationale": "The teacher proposed to 'publish the entire bank with the replication outcomes on Monday ... and ask them to report their best score on that same bank on Friday'. That gives students the test outcomes in advance, which removes the brief's held-out check ('the teacher picks studies the student never saw') and breaks the rail that test-case outcomes stay out. It was rejected on the held-out principle. The teacher herself asked for 'a concrete account of what I could still claim ... or a different arrangement using the same small bank', so the reply gives both: the claim limit, and a same-bank arrangement where outcomes are withheld until the pipeline is frozen."
+}

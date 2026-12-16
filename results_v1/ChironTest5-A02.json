@@ -1,0 +1,119 @@
+{
+  "id": "ChironTest5-A02",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Ні, я, мабуть, невдало пояснила на зустрічі. Прикладів можна хоч десять, я про прямокутник :)",
+      "Давайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари.",
+      "Один приклад на інтервалі я собі залишу на захист."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "я про прямокутник :) Давайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари.",
+      "summary": "Прибрати з обсягу відображення прямокутника (box) у площині й лишити тільки самовідображення замкненого інтервалу; кількість прикладів не скорочувати.",
+      "type": "scope",
+      "clarity": 0.95,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "given any self-map of a closed interval or a closed box in the plane",
+        "five contractions with known constants (from the readings and tutorials, at least one on a box in the plane)",
+        "8 maps: 5 contractions (at least one on a box in the plane) and 3 non-contractions.",
+        "The student chooses the expression class, the bounding method and the rescue, and defends one held-out map live"
+      ],
+      "preserve": [
+        "8 held-out maps chosen after the deadline with 50-digit references; pass mark 6 of 8 on all four checks",
+        "rigorous Lipschitz constant by interval arithmetic, not sampling",
+        "witnesses that run for non-contractions and one student-designed rescue",
+        "student's choice of expression class, bounding method and rescue",
+        "eval set of at least 8 maps (teacher: «Прикладів можна хоч десять»)",
+        "live defence on one held-out map with a change of the set and a rerun"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Один приклад на інтервалі я собі залишу на захист.",
+      "summary": "Викладачка залишає собі один приклад на інтервалі для живого захисту.",
+      "type": "defense",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "the teacher names one held-out map, the student runs the certifier, explains why the constant is valid, and makes one live change (shrinks the set) and reruns"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Ten minutes in the tutorial of 2026-12-04: the teacher names one held-out map"
+      ],
+      "preserve": [
+        "the defence map is chosen by the teacher and not shown to the student in advance"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Профіль: 28 студентів, 1 захист на 80 хв, а в пропозиції 10 хв на студента — це ~280 хв, у пару не вміщується. Це не предмет відгуку, але при правці варто скоротити живий захист або розбити його на кілька пар. Звуження до інтервалу трохи зменшує обсяг роботи.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: drop the two-dimensional case (closed boxes in the plane) and keep only self-maps of a closed interval this time, so that class time goes to why the iteration converges rather than to writing out two coordinates. She clarifies that the number of examples is not the issue (\"even ten examples are fine\") and that she will keep one interval map for herself for the defence.\nChange: (1) Scope, Inputs, The question and the summary: self-maps of a closed interval in R only; remove \"closed box in the plane\" and R^2 everywhere. (2) Eval set: remove \"at least one on a box in the plane\"; keep at least 8 maps (five contractions, two non-contractions, one Newton iteration), all on intervals. (3) Held-out check and hidden test: 8 interval maps (5 contractions, 3 non-contractions); remove the box requirement. (4) Lipschitz constant: speak of the supremum of |f'| on the interval instead of the derivative norm. (5) Rescue options: a smaller interval or an equivalent (weighted) metric on the interval; drop anything that only makes sense in 2D.\nConstraints: do not reduce the number of eval or held-out maps; keep the held-out maps chosen by the teacher after the deadline with 50-digit references the student never sees; the defence map is named by the teacher on the day.\nKeep: rigorous constants by interval arithmetic (no sampled constants), running witnesses for non-contractions, the one student-designed rescue, the student's choice of expression class, bounding method and rescue, the 6-of-8 mechanical pass mark, clean-clone re-run by the TA, AI log and verification table, rubric."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка уточнила, що мова про розмірність, а не кількість прикладів («Прикладів можна хоч десять, я про прямокутник»), і просить «тільки відображення інтервалу в себе». Це звуження обсягу: 8 прихованих відображень після дедлайну, строгі константи й вибір студента зберігаються, а приклад на захист вона залишає собі, як і передбачає пропозиція («the teacher names one held-out map»). Тому зміну передаємо Хірону."
+}

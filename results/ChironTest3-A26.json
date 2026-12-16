@@ -1,0 +1,62 @@
+{
+  "id": "ChironTest3-A26",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Беру A26 як є. Це той приклад, на якому хочу показати групі, що дві часові ділянки одного ряду можуть розповідати різні історії."
+    ]
+  },
+  "teacher_stance": "approve",
+  "stance_quote": "Беру A26 як є.",
+  "requests": [],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Тривалість захисту на студента не вказана; профіль: 30 студентів і одна пара 80 хв (~2,7 хв на студента) для живого запуску на новій країні — тісно, якщо бонус оберуть багато. Дані Eurostat без реєстрації, ризик доступу низький.",
+  "decision": {
+    "version": 2,
+    "decision": "close_approved",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.7,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "close_approved"
+      ],
+      "majority": "close_approved",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "ChironTest3-A26 (Has the gender revolution stalled? A stall tester) закрито як схвалене без змін: «Беру A26 як є.» Викладачка планує використати його, щоб показати групі, що «дві часові ділянки одного ряду можуть розповідати різні історії» — це узгоджується з вибором вікна й правилом stall, які студент фіксує в першому тижні."
+  },
+  "teacher_note": null,
+  "rationale": "Відгук — пряме схвалення без прохань: «Беру A26 як є.» Пояснення викладачки (дві часові ділянки одного ряду дають різні історії) спирається на наявну механіку завдання — вікно й правило, зафіксовані наперед, і зміну вибору наживо на захисті, тож правок не потрібно."
+}

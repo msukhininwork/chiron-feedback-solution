@@ -1,0 +1,189 @@
+{
+  "id": "ChironTest4-A02",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A02 / Reproducing a published finding — return for editing",
+      "I tested the input instructions with a colleague. We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download.",
+      "Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”.",
+      "Please give the student an example of each outcome and say what evidence should be saved.",
+      "If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold.",
+      "I can prepare two complete input folders and one deliberately incomplete one."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "A02 / Reproducing a published finding — return for editing",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved.",
+      "summary": "Add 'insufficient documentation' as a distinct, creditable outcome (separate from a failed reproduction), with a worked example of it and of a numerical disagreement, and state what evidence the team must save for each.",
+      "type": "assessment",
+      "clarity": 0.85,
+      "structural": true,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "No invented data to fill gaps when a variable is missing; the engine reports the gap instead"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "No invented data to fill gaps when a variable is missing; the engine reports the gap instead",
+        "the headline effect must land within the stated tolerance of the published value, or the discrepancy must be real, confirmed by your own re-run",
+        "Pass when check 1 holds on at least two of three held-out papers and checks 2 and 3 hold on all three."
+      ],
+      "preserve": [
+        "the 0.02 tolerance and the teacher's independent re-run that confirms a real discrepancy",
+        "three instructor-chosen held-out papers run on 2026-12-15, after the deadline",
+        "the rail that the engine reports a gap rather than inventing data"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold.",
+      "summary": "Show where the brief already handles a genuine numerical discrepancy through the existing tolerance; no new threshold wanted.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": false,
+      "coverage": "full",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Reproduction: the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding, or, where it does not, the teacher's independent re-run of the same test on the same file gives the team's number, confirming a real discrepancy."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Reproduction: the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding, or, where it does not, the teacher's independent re-run of the same test on the same file gives the team's number, confirming a real discrepancy."
+      ],
+      "preserve": [
+        "the existing 0.02 tolerance and teacher re-run rule, unchanged"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R3",
+      "quote": "I can prepare two complete input folders and one deliberately incomplete one.",
+      "summary": "Use teacher-prepared input folders for the held-out run: two complete papers and one deliberately incomplete one, where the correct result is 'insufficient documentation'.",
+      "type": "data",
+      "clarity": 0.75,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Chosen by: the instructor. How many: Three papers with open data, inside the scope and not in the team's eval set. When: 2026-12-15, after the deadline of 2026-12-13.",
+        "Inputs: A folder with the downloaded data file and codebook, plus a short input sheet: the paper's headline claim, the published statistic, the variables named in the paper."
+      ],
+      "preserve": [
+        "held-out folders are given to teams only on 2026-12-15, after the deadline, and are not in any team's eval set",
+        "two hand-recomputed specifications per complete paper and the clean-clone re-run"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": false
+  },
+  "feasibility_notes": "Team defence (2-4 students) in the week 16 presentation slot on 2026-12-17; minutes per team not stated. The incomplete held-out folder needs a pass rule: correctly flagging insufficient documentation should count towards check 1, otherwise the pass mark of two of three penalises the right answer.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": true,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 2.7,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 2.7; частково вже є в тексті",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "point",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "full",
+        "why": "уже є в завданні — показати викладачу де",
+        "borderline": false
+      },
+      {
+        "request": "R3",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.5,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 1.5",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "n/a"
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: The teacher tried the input instructions on an open paper whose response categories were only in a supplement that could not be downloaded. As an assessor they would record “insufficient documentation”, which is different from “the numbers disagree”. They want a respectable negative result to earn full credit, and they offer to prepare two complete input folders and one deliberately incomplete one for the held-out run.\n\nChange:\n1. Add \"insufficient documentation\" as its own outcome next to \"reproduced within tolerance\" and \"confirmed numerical discrepancy\". Give one short worked example of each. One example: a CSV whose response categories are defined only in an unavailable supplement, so the engine stops and names the missing item. Another: an effect size outside 0.02 that the teacher's re-run confirms.\n2. For each outcome, say what evidence the team saves in the results folder. For insufficient documentation that means which codebook or supplement item is missing, where the team looked, and what the engine reported instead of a number. For a discrepancy it means the team's number, the published number and the file and test used.\n3. Make the held-out check use teacher-prepared input folders, two complete and one deliberately incomplete. Update check 1 and the pass mark so that correctly flagging the incomplete folder as insufficient documentation, with the saved evidence, counts as a pass on that paper. Inventing or guessing the missing information fails it.\n\nConstraints: Do not add a new numerical threshold. The existing 0.02 tolerance and the teacher's independent re-run stay as they are. The held-out folders reach teams only on 2026-12-15, after the deadline, and are not part of any eval set.\n\nKeep: the specification curve and the team's choice of defensible specifications, defended live; the clean-clone re-run with a fixed seed; two hand-recomputed specifications per complete held-out paper; the rail \"No invented data to fill gaps when a variable is missing; the engine reports the gap instead\"; the team defence on 2026-12-17."
+  },
+  "teacher_note": "On the numerical side the brief already has what you asked for, so no new threshold is needed. Check 1 reads: “the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding, or, where it does not, the teacher's independent re-run of the same test on the same file gives the team's number, confirming a real discrepancy” (The outcome and its test). Chiron will now add “insufficient documentation” as a separate, creditable outcome with examples and the evidence to save, and will build the held-out run around your two complete folders and one incomplete one.",
+  "rationale": "The teacher returned A02 “for editing” and separated “insufficient documentation” from “the numbers disagree”. The brief only mentions the gap case in a rail (“the engine reports the gap instead”), so R1 is a partial match and gets accepted. The offer of “one deliberately incomplete” folder strengthens the held-out check, so R3 is accepted too. For the numerical case the teacher said “a pointer to that paragraph will do”, and check 1 already covers it with the 0.02 tolerance and the teacher's re-run, so R2 is answered with a pointer."
+}

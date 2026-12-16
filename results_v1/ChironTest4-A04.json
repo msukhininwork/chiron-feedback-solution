@@ -1,0 +1,125 @@
+{
+  "id": "ChironTest4-A04",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A04 / Empirical types — question in the margin",
+      "I got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index?",
+      "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+      "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+      "I’m happy to leave the choice of algorithm to them."
+    ]
+  },
+  "teacher_stance": "question",
+  "stance_quote": "A04 / Empirical types — question in the margin",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+      "summary": "Spell out how 'matches solutions' turns two separately clustered halves into two label columns for the same respondents, with a worked toy example.",
+      "type": "worked_example",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Runs the student's one chosen algorithm over a range of k, applies the stopping rule in the config, splits the data at random, re-clusters each half, matches solutions, computes the adjusted Rand index and applies the student's threshold to return the verdict.",
+        "verification | Each session records a number checked outside the AI: a standardised mean in Jamovi, the planted k against the generator, the Rand index recomputed from saved labels.",
+        "A stability test on the same half twice that reports perfect agreement"
+      ],
+      "preserve": [
+        "The student's free choice of one algorithm",
+        "The student's stopping rule and stability threshold, defended live",
+        "Teacher-generated synthetic files (planted k and continuous) plus one real held-out file after the deadline"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+      "summary": "Show in the worked example what an adjusted Rand index just below the student's threshold means for the verdict, so a near-miss 'no stable types' is clearly a legitimate result.",
+      "type": "worked_example",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "returns either the number of stable types or the verdict that there are none"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "and a verdict: k stable types, or no stable types.",
+        "Defence: On 2026-12-10 the teacher brings a file; the student runs the finder, explains the verdict and changes the stability threshold or the stopping rule live, showing how the verdict moves."
+      ],
+      "preserve": [
+        "The threshold value remains the student's choice",
+        "The binary verdict and the null held-out file that must return 'no stable types'"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Individual task: 18 students in 2 defence sessions x 80 min is about 9 min per student, which is tight for running the finder and making a live threshold change. Teacher-generated synthetic files can be shared by all students, so held-out preparation is cheap.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 2.7,
+        "why": "ризик 0.0, виграш 2.7"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: \"matches solutions\" in the type finder is unclear. If two halves are clustered separately, the two label lists belong to different people, so what goes into the adjusted Rand index? She wants one toy example, down to the two columns in the calculation, and to see what a score just below the student's threshold means for the verdict. The algorithm stays the student's choice.\n\nChange:\n1. In 'The agents and prompts' (type finder) and 'The outcome and its test', replace \"matches solutions\" with an explicit procedure. Cluster half A and half B separately at the chosen k. Then assign the half-B respondents to clusters using half A's solution (e.g. nearest half-A centroid, or the algorithm's own predict step). The ARI compares two label columns for the same half-B respondents: column 1 is their labels from half B's own clustering, column 2 is their labels transferred from half A. The student may also run it in the other direction and average. The student states in the config how their chosen algorithm assigns new respondents.\n2. Add a short toy example. Ten respondents: half A = 1-5, half B = 6-10. Own labels for 6-10: 1,1,2,2,2. Labels transferred from A: 2,2,1,1,1. ARI = 1.00, because cluster names do not matter, only who is grouped with whom. If one respondent moves (transferred labels 1,1,1,2,2 against own labels 1,1,2,2,2), ARI is about 0.17. Note that real halves are far larger than five.\n3. Add one line on the verdict near the threshold, using an illustrative threshold that is explicitly not a recommendation. If the ARI at the chosen k falls just below the student's threshold, the verdict is \"no stable types\". It is reported with the ARI, the threshold, the second-seed result and the cluster sizes, and it is a fully creditable result. Students must not lower the threshold after seeing the score; the live threshold change at the defence shows how the verdict moves.\n4. Make the saved split-half label columns part of the results folder so the teacher can recompute the ARI (the rubric already asks for \"the Rand index recomputed from saved labels\").\n\nConstraints: do not choose the algorithm, stopping rule or threshold for the student. Keep the teacher-generated synthetic files (planted k and continuous) and the real held-out file, all used after the 2026-12-06 deadline.\n\nKeep: the build scope (one data source, one algorithm, three eval inputs, four weeks), the labelled synthetic generator, the critic's seed check, the Jamovi hand check, the logs, rails and rubric."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher's 'question in the margin' points at a real gap in the brief: 'splits the data at random, re-clusters each half, matches solutions, computes the adjusted Rand index' never says how labels for 'entirely different people' become two comparable columns. Her asks ('walk me through one toy example, right down to the two columns' and 'what a score just below the student’s chosen threshold would mean for the verdict') add a worked example and pin down the computation without touching the student's algorithm, threshold or the post-deadline synthetic files. Both were accepted and passed to Chiron as a revision."
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ChironTest1-A01",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента. До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина». Це трохи змінило мою думку про перші три пропозиції."
+    ],
+    "item": [
+      "A01. Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+      "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють.",
+      "Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють.",
+      "summary": "Add a concrete small CPU starter configuration (what to download, which dataset/subjects, what 'unseen person' means) that yields one honest leave-subject-out result within about 20 minutes in the first class, which the teacher can pre-run once.",
+      "type": "scope",
+      "clarity": 0.85,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "The build. Write protocol.md: the user, what working means, the angle and the measures; choose the eval pairs, load them through MOABB, write the leakage guard and run one measure within subject and across subjects on one dataset with the control; commit the first results JSON."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "All four runs finish inside one hour each on the reference environment (free Colab CPU unless the teacher names the T4)",
+        "BNCI2014_001 (BCI Competition IV 2a), BNCI2014_004 (IV 2b), Zhou2016, Weibo2014",
+        "A first framing that asks for every measure at once and cannot run inside the hour",
+        "The task, the models, the measures, the grid and the success criteria are the student's"
+      ],
+      "preserve": [
+        "The starter configuration is only an on-ramp: the student's own pre-registered framing, models, measures and grid stay the student's and are what is defended",
+        "Teacher-chosen held-out pairs released at the deadline, at least one from a dataset the student did not use, re-run from a clean Colab",
+        "Leakage guard and shuffled-label control already in the starter run"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Teacher's dry run on a plain laptop took ~40 min before reaching EEG work (what to download, what is in the package, what 'new person' means); the starter must fit ~20 min on CPU. Per-student defence length is not stated in the proposal.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.0,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.0; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160,
+      "minutes_per_student_available": 6.7,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: She will run A01 if the first class can get at least one honest result for a person the model has not seen. She asks which small CPU configuration to start from. She is willing to run it once herself before class, and it should take about 20 minutes. In a dry run on an ordinary laptop she and her TA needed ~40 minutes just to work out what to download, what MOABB already ships, and what 'new person' means.\n\nChange: Add a short 'Starter configuration' block near the top of The build. Name one small MOABB dataset and a few subjects, the exact download step, and one cheap CPU decoder with fixed seeds. Define 'a person the model has not seen' in one sentence (leave-one-subject-out: the target subject's trials never enter training). Give one command that prints a single chance-referenced cross-subject score with the shuffled-label control. Give an expected runtime target of 20 minutes or less on a laptop CPU, so the teacher can pre-run it once. After it works, students widen it under their own protocol.\n\nConstraints: The starter configuration must not become the shared defence configuration. State explicitly that it is an on-ramp only and that each student defends their own pre-registered framing, models, measures and grid. Do not change the held-out check, the pass mark or the grade weight.\n\nKeep: The student's own pre-registration in protocol.md and config/protocol.yaml. The teacher-released held-out pairs at the deadline, at least one from an unused dataset, re-run from a clean Colab. The leakage guard and the shuffled-label control, which belong in the starter run too. The live-change defence at Practice 8.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher conditionally approves ('Я готова дати цей проєкт, якщо...') and asks for one concrete thing: 'з якої маленької конфігурації стартувати на CPU' within '20 хвилин'. The Build section only says 'run one measure within subject and across subjects on one dataset' without naming a configuration, so coverage is partial and the change is a low-risk on-ramp that leaves the held-out pairs untouched. Her explicit caveat ('не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту') goes to Chiron as a constraint that protects the student's own choice."
+}

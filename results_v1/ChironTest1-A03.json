@@ -1,0 +1,89 @@
+{
+  "id": "ChironTest1-A03",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента.",
+      "До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина».",
+      "Це трохи змінило мою думку про перші три пропозиції."
+    ],
+    "item": [
+      "Тут я сама неправильно прочитала назву й уже встигла сказати групі, що потрібен дешевий шолом :)",
+      "Бачу тепер, що працюємо із записами.",
+      "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+      "Решту методики через мій коментар чіпати не варто."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+      "summary": "Додати на початку брифу одне речення: прилад купувати не треба, працюємо з готовими записами THINGS-EEG2, а «дешевий шолом» імітуємо, змінюючи в записі кількість усереднених проб, набір електродів, часове вікно або беручи небаченого суб'єкта.",
+      "type": "wording",
+      "clarity": 0.95,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "under which conditions they hold or fail (fewer trials, fewer electrodes, a shorter time window, a brain the system never saw)"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "# ChironTest1-A03 · What a cheap cap lets a machine infer",
+        "What does a cheap EEG cap reveal about the image in front of a person, and where does it stop?",
+        "a condition value from the student's declared grid (for example trials averaged, electrode subset, time window, within-subject or cross-subject)",
+        "The students find and download the EEG, the metadata, the feature maps and the model weights themselves; the repository holds code, configuration and cached embeddings only, never the EEG or the images."
+      ],
+      "preserve": [
+        "Решту методики без змін — так просить і викладачка",
+        "Студентська пре-реєстрація висновків, сітки умов і критеріїв успіху",
+        "Три held-out входи (новий суб'єкт, модель не зі списку студента, значення умови), оголошені в дедлайн, і повторний запуск з чистого Colab",
+        "Shuffled-pairing control і обчислені рівні шансу"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": null,
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: the title ('What a cheap cap lets a machine infer') made her think a cheap headset was needed, and she had already told the group so. She asks for one sentence at the very start saying that no device needs to be bought, and what exactly is changed in the existing recordings for the comparison. She asks that nothing else in the method be touched because of her comment.\nChange: Add one sentence right after the title, before 'The question', for example: 'No device is needed and nothing is bought: students work only with the existing THINGS-EEG2 research recordings, and the \"cheap cap\" is approximated by changing those recordings, using fewer averaged trials, a smaller electrode subset, a shorter time window, or a subject the system never saw.' This content already appears in the brief ('fewer trials, fewer electrodes, a shorter time window, a brain the system never saw' and the condition grid under The system); the sentence only brings it to the top in plain words.\nConstraints: One sentence, no other edits. Do not change the title, method, data, condition grid, grading, dates or checks. Do not claim the reduced conditions reproduce any specific consumer headset.\nKeep: Everything else unchanged: the student's pre-registered inferences, conditions and success criteria, the pairing check and shuffled-pairing control, computed chance levels, the three held-out inputs released at the deadline (an unseen subject, an unlisted model, a grid value), the clean-Colab re-run and the Practice 10 defence."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher misread the title ('уже встигла сказати групі, що потрібен дешевий шолом') and asks for a single clarifying sentence ('що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння'). She explicitly limits the scope ('Решту методики через мій коментар чіпати не варто'). The conditions she wants named are already in the brief ('fewer trials, fewer electrodes, a shorter time window, a brain the system never saw'), so this is a wording change with no effect on any principle, and it was accepted as a revision for Chiron."
+}

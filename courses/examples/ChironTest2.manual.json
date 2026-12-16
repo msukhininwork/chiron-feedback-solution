@@ -1,0 +1,549 @@
+{
+  "course": "ChironTest2",
+  "title": "Quantitative Decision Models",
+  "note": "Силабусу в пакеті немає. Тижні, практики й тести реконструйовано з п'яти пропозицій Хірона (вони посилаються на Practice 5, Test 1, Practice 9, 11, 12, 13, final test). Профіль викладача вигаданий.",
+  "weeks": 13,
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Будувати лінійні моделі рішень (транспорт, розподіл) і розв'язувати їх в AMPL",
+      "bloom": 3
+    },
+    {
+      "id": "LO2",
+      "text": "Використовувати двоїстість: тіньові ціни, сертифікати оптимальності",
+      "bloom": 4
+    },
+    {
+      "id": "LO3",
+      "text": "Застосовувати методи безумовної оптимізації (1D-пошук, градієнт, Ньютон) і порівнювати їх",
+      "bloom": 4
+    },
+    {
+      "id": "LO4",
+      "text": "Розв'язувати задачі з обмеженнями: множники Лагранжа, KKT, умови другого порядку",
+      "bloom": 4
+    },
+    {
+      "id": "LO5",
+      "text": "Будувати відтворюваний інструмент рішень на реальних даних і захищати його на нових прикладах",
+      "bloom": 6
+    }
+  ],
+  "concepts": {
+    "lp": {
+      "name": "LP-моделювання",
+      "requires": []
+    },
+    "ampl": {
+      "name": "AMPL",
+      "requires": [
+        "lp"
+      ]
+    },
+    "simplex": {
+      "name": "Симплекс",
+      "requires": [
+        "lp"
+      ]
+    },
+    "duality": {
+      "name": "Двоїстість",
+      "requires": [
+        "simplex"
+      ]
+    },
+    "sensitivity": {
+      "name": "Чутливість, тіньові ціни",
+      "requires": [
+        "duality"
+      ]
+    },
+    "linesearch": {
+      "name": "1D-пошук, золотий перетин",
+      "requires": []
+    },
+    "gradient": {
+      "name": "Градієнтний спуск, Ньютон",
+      "requires": [
+        "linesearch"
+      ]
+    },
+    "constrained": {
+      "name": "Оптимізація з обмеженнями",
+      "requires": [
+        "gradient",
+        "lp"
+      ]
+    },
+    "lagrange": {
+      "name": "Множники Лагранжа",
+      "requires": [
+        "constrained"
+      ]
+    },
+    "kkt": {
+      "name": "KKT",
+      "requires": [
+        "lagrange",
+        "duality"
+      ]
+    },
+    "second_order": {
+      "name": "Умови другого порядку",
+      "requires": [
+        "kkt"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "id": "L1",
+      "type": "lecture",
+      "title": "LP-моделювання",
+      "start": 1,
+      "end": 1,
+      "introduces": [
+        "lp"
+      ],
+      "outcomes": [
+        "LO1"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Старт курсу: модель рішення як мова, на якій тримаються всі наступні теми (Backward Design: LO1 → усе інше).",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "L2",
+      "type": "lecture",
+      "title": "AMPL і транспортні моделі",
+      "start": 2,
+      "end": 2,
+      "introduces": [
+        "ampl"
+      ],
+      "outcomes": [
+        "LO1"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Інструмент потрібен до першого великого завдання (A01, тиждень 5).",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "C",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "L3",
+      "type": "lecture",
+      "title": "Симплекс-метод",
+      "start": 3,
+      "end": 3,
+      "introduces": [
+        "simplex"
+      ],
+      "outcomes": [
+        "LO1"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Передумова двоїстості.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "L4",
+      "type": "lecture",
+      "title": "Двоїстість і сертифікати",
+      "start": 4,
+      "end": 4,
+      "introduces": [
+        "duality"
+      ],
+      "outcomes": [
+        "LO2"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "A01 вимагає прямого й двоїстого розв'язку — тема має бути до видачі.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "C",
+        "longest_passive_min": 80
+      },
+      "retrieves": [
+        "simplex"
+      ]
+    },
+    {
+      "id": "T1",
+      "type": "test",
+      "title": "Practice 5 + Test 1",
+      "start": 5,
+      "end": 5,
+      "requires": [
+        "lp",
+        "simplex",
+        "duality"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO2"
+      ],
+      "hours": 6,
+      "weight": 15,
+      "deadline": 5,
+      "why": "Контроль першого модуля перед великим завданням.",
+      "bloom": 3,
+      "aias": 1
+    },
+    {
+      "id": "A01",
+      "type": "chiron",
+      "title": "Grain export resilience planner",
+      "start": 5,
+      "end": 8,
+      "requires": [
+        "ampl",
+        "duality"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO2",
+        "LO5"
+      ],
+      "hours": 9,
+      "weight": 12,
+      "deadline": 7,
+      "heldout_week": 8,
+      "defense_week": 8,
+      "defense_min": 10,
+      "checkpoints": 2,
+      "replaces": "Homework I",
+      "case": "ChironTest2-A01",
+      "why": "Замінює Homework I. Видача після двоїстості й Test 1; held-out і захист на тижні 8.",
+      "bloom": 6,
+      "aias": 3,
+      "choice": true
+    },
+    {
+      "id": "L5",
+      "type": "lecture",
+      "title": "Чутливість і тіньові ціни",
+      "start": 6,
+      "end": 6,
+      "introduces": [
+        "sensitivity",
+        "linesearch"
+      ],
+      "outcomes": [
+        "LO2",
+        "LO3"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Закриває LP-модуль і відкриває 1D-пошук (Practices 7–8).",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      },
+      "retrieves": [
+        "duality"
+      ]
+    },
+    {
+      "id": "L6",
+      "type": "lecture",
+      "title": "Градієнт, Ньютон (Practice 9)",
+      "start": 7,
+      "end": 7,
+      "introduces": [
+        "gradient"
+      ],
+      "outcomes": [
+        "LO3"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Передумова для A07 і Homework II.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "C",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "A07",
+      "type": "chiron",
+      "title": "Air quality mapper (own gradient methods)",
+      "start": 7,
+      "end": 10,
+      "requires": [
+        "gradient"
+      ],
+      "outcomes": [
+        "LO3",
+        "LO5"
+      ],
+      "hours": 9,
+      "weight": 12,
+      "deadline": 9,
+      "heldout_week": 10,
+      "defense_week": 10,
+      "defense_min": 5,
+      "checkpoints": 2,
+      "replaces": "Homework II",
+      "case": "ChironTest2-A07",
+      "why": "Кандидат на Homework II. Викладач написав «не встигнемо» — чекаємо уточнення.",
+      "bloom": 5,
+      "aias": 3,
+      "choice": true
+    },
+    {
+      "id": "L7",
+      "type": "lecture",
+      "title": "Оптимізація з обмеженнями (Practice 10)",
+      "start": 8,
+      "end": 8,
+      "introduces": [
+        "constrained"
+      ],
+      "outcomes": [
+        "LO4"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Міст від безумовних методів до Лагранжа.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      },
+      "retrieves": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "L8",
+      "type": "lecture",
+      "title": "Множники Лагранжа (Practice 11)",
+      "start": 9,
+      "end": 9,
+      "introduces": [
+        "lagrange"
+      ],
+      "outcomes": [
+        "LO4"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Передумова A09.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "A09",
+      "type": "chiron",
+      "title": "League strength forecaster (binding constraints)",
+      "start": 9,
+      "end": 12,
+      "requires": [
+        "lagrange"
+      ],
+      "outcomes": [
+        "LO4",
+        "LO5"
+      ],
+      "hours": 9,
+      "weight": 12,
+      "deadline": 11,
+      "heldout_week": 12,
+      "defense_week": 12,
+      "defense_min": 5,
+      "checkpoints": 2,
+      "replaces": "Homework III (нове)",
+      "case": "ChironTest2-A09",
+      "why": "Третє домашнє: видача після Practice 11, захист на підсумковому занятті.",
+      "bloom": 5,
+      "aias": 3,
+      "choice": true
+    },
+    {
+      "id": "L9",
+      "type": "lecture",
+      "title": "KKT (Practice 12)",
+      "start": 10,
+      "end": 10,
+      "introduces": [
+        "kkt"
+      ],
+      "outcomes": [
+        "LO4"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Передумова A11 і фінального тесту.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "C",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "A11",
+      "type": "chiron",
+      "title": "Fuel demand estimator (KKT certificates)",
+      "start": 10,
+      "end": 12,
+      "requires": [
+        "kkt"
+      ],
+      "outcomes": [
+        "LO4",
+        "LO5"
+      ],
+      "hours": 9,
+      "weight": 12,
+      "deadline": 11,
+      "heldout_week": 12,
+      "defense_week": 12,
+      "defense_min": 10,
+      "checkpoints": 1,
+      "replaces": "Homework II",
+      "case": "ChironTest2-A11",
+      "why": "Теж претендує на слот Homework II — конфлікт з A07.",
+      "bloom": 5,
+      "aias": 3,
+      "choice": true
+    },
+    {
+      "id": "L10",
+      "type": "lecture",
+      "title": "Умови другого порядку (Practice 13)",
+      "start": 11,
+      "end": 11,
+      "introduces": [
+        "second_order"
+      ],
+      "outcomes": [
+        "LO4"
+      ],
+      "hours": 4,
+      "formative": true,
+      "why": "Завершує модуль обмежень.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 80,
+        "icap": "A",
+        "longest_passive_min": 80
+      }
+    },
+    {
+      "id": "W12",
+      "type": "lecture",
+      "title": "Підсумкове заняття",
+      "start": 12,
+      "end": 12,
+      "requires": [
+        "kkt"
+      ],
+      "outcomes": [
+        "LO2",
+        "LO4"
+      ],
+      "hours": 3,
+      "formative": true,
+      "why": "Повторення перед фінальним тестом (розподілене пригадування).",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 100,
+        "icap": "I",
+        "longest_passive_min": 40
+      },
+      "retrieves": [
+        "duality",
+        "gradient",
+        "kkt",
+        "second_order"
+      ]
+    },
+    {
+      "id": "FT",
+      "type": "test",
+      "title": "Фінальний тест",
+      "start": 13,
+      "end": 13,
+      "requires": [
+        "duality",
+        "gradient",
+        "kkt",
+        "second_order"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4"
+      ],
+      "hours": 12,
+      "weight": 35,
+      "deadline": 13,
+      "why": "Інтегративний контроль усіх модулів.",
+      "bloom": 3,
+      "aias": 1
+    },
+    {
+      "id": "PART",
+      "type": "participation",
+      "title": "Участь у практиках",
+      "start": 1,
+      "end": 13,
+      "outcomes": [],
+      "hours": 0,
+      "weight": 14,
+      "why": "Регулярна активність на практиках."
+    }
+  ],
+  "parked": [
+    {
+      "id": "A08",
+      "title": "Crop allocation back-caster with KKT certificates",
+      "case": "ChironTest2-A08",
+      "why": "Викладач відмовився (decline)."
+    }
+  ],
+  "annotation_note": "Поля bloom, aias, session (ICAP), retrieves, mixes, choice — розмітка компонувальника (ШІ) за текстами пропозицій і типовим форматом курсу; у реальному курсі їх підтверджує викладач."
+}

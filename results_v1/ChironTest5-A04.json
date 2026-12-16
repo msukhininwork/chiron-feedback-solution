@@ -1,0 +1,81 @@
+{
+  "id": "ChironTest5-A04",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.",
+      "Маю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "я б одразу вписала цю опцію для всіх",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок. ... я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+      "summary": "Додати для всіх студентів опцію письмової відповіді на захисті: викладачка дає нову послідовність на місці, студент при ній запускає класифікатор і пояснює висновок на аркуші.",
+      "type": "accessibility",
+      "clarity": 0.95,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon, and makes one live change (moves the sequence to the other space) and reruns",
+        "Nine held-out sequences chosen after the deadline with verdicts the student never sees"
+      ],
+      "preserve": [
+        "the defence sequence is new and given by the teacher on the spot",
+        "the student runs the classifier in front of the teacher",
+        "the explanation of the dual witness or the epsilon, and the live change (move the sequence to the other space) with a rerun",
+        "nine held-out sequences after the deadline, 6 of 9 pass mark, clean-clone re-run by the TA"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Профіль: 28 студентів, 1 захист на 80 хв; усний захист по 10 хв дає ~280 хв. Письмове пояснення частково можна робити паралельно, тож опція, ймовірно, ще й зменшує навантаження на пару.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0"
+      }
+    ],
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: add a written option for the defence, open to every student so nobody has to ask for it in front of the group. The teacher gives a new sequence on the spot, the student runs the classifier in front of her and explains the verdict on paper right there.\nChange: in The check (Defence) and wherever the defence is described, state two equal formats the student may choose without giving a reason: oral (as now) or written. In the written format, the teacher names a held-out sequence on the spot, the student runs the classifier in front of the teacher, then writes on a sheet where the verdict comes from (the dual witness or the epsilon) and what happens after the live change (moving the sequence to the other space) and the rerun. Same time limit and the same criteria for both formats.\nConstraints: the sequence stays new and chosen by the teacher on the day; the run stays live and observed; no preparation materials given in advance; do not single out any student.\nKeep: nine held-out sequences chosen after the deadline, the 6-of-9 mechanical pass mark, the TA's clean-clone re-run, tail-bound and proof-template checks, the student's choice of formula class and dual witnesses, AI log and verification table, rubric."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить письмовий варіант захисту «для всіх, щоб не довелося окремо просити при всій групі». Перевірка на нових даних лишається: «Нову послідовність даю на місці, студент при мені запускає класифікатор». Змінюється лише форма пояснення, тож це правка доступності без втрат для принципів, і її передаємо Хірону."
+}

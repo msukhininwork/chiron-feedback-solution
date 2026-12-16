@@ -1,0 +1,58 @@
+{
+  "_note": "Вигаданий профіль для тестового. Реальні дані підтягуються з внутрішньої бази KSE / Moodle MCP.",
+  "teacher": {
+    "id": "T-05",
+    "field": "Математичний аналіз",
+    "years_teaching": 3,
+    "discipline": {
+      "biglan_hard": 1.0,
+      "biglan_applied": 0.2,
+      "biglan_life": 0.0
+    }
+  },
+  "course": {
+    "code": "ChironTest5",
+    "title": "Mathematical Structures",
+    "level": "BA, 2 рік",
+    "language": "uk",
+    "ects": 5.0,
+    "hours_per_credit": 30,
+    "weeks": 13,
+    "contact_hours_per_week": 4,
+    "students": 28,
+    "tas": 1,
+    "defense": {
+      "sessions_per_week": 1,
+      "minutes_per_session": 80
+    },
+    "compute": "Python/Lean за бажанням",
+    "ai_policy": "AIAS-3"
+  },
+  "preferences": {
+    "chiron_principle_weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "agent_weights": {
+      "workload": 1.2,
+      "structure": 1,
+      "chain": 1.3,
+      "quality": 1,
+      "integrity": 1,
+      "engagement": 1
+    }
+  },
+  "history": {
+    "overrides": [],
+    "feedback": {
+      "approved": 0,
+      "declined": 0,
+      "revised": 0,
+      "rejected_changes": 0,
+      "clarified": 0
+    }
+  }
+}

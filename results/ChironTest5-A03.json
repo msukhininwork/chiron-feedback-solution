@@ -1,0 +1,105 @@
+{
+  "id": "ChironTest5-A03",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A03 | рішення: повернути | причина: не збігається з тим, що я хотіла перевіряти в цій темі. Потрібно ще обговорити на кафедрі."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "рішення: повернути",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "причина: не збігається з тим, що я хотіла перевіряти в цій темі. Потрібно ще обговорити на кафедрі.",
+      "summary": "Переорієнтувати завдання на те, що викладачка хоче перевіряти в темі про норми, але що саме — не сказано, і питання ще обговорюватиметься на кафедрі.",
+      "type": "assessment",
+      "clarity": 0.3,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Verb: *bound*. At the end the student can bound one norm by another with the best constant, prove the bound and show where it breaks in infinite dimension",
+        "Extends Assignment 4 (6 points, released after Lecture 13, on norms and finite-dimensional compactness). Exact brief unknown: briefs not readable."
+      ],
+      "preserve": [
+        "8 held-out norm pairs chosen after the deadline with closed forms the student never sees",
+        "student's choice of matrix family, optimisation method and proofs",
+        "clean-clone re-run without a model, AI log and verification table"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": 10,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Захист — 10 хв на студента в туторіалі 2026-12-11; профіль: 28 студентів, 1 сесія по 80 хв. Бриф Assignment 4 Хірону недоступний («briefs not readable»), тож мета перевірки в темі могла бути вгадана неточно.",
+  "decision": {
+    "version": 2,
+    "decision": "clarify",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "clarify",
+        "zone": "yellow",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ясність 0.3 < 0.5",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "needed_min": 280,
+      "available_min": 80,
+      "ratio": 3.5,
+      "constraint": "Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "clarify"
+      ],
+      "majority": "clarify",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякуємо, завдання A03 поки не передаємо Хірону на переробку. Одне питання: що саме ви хотіли перевіряти в темі про норми (наприклад, ручне доведення нерівностей між нормами, розуміння еквівалентності у скінченній і нескінченній вимірності чи щось інше) — чи краще дочекатися рішення кафедри і повернутися до цього після нього?"
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка повертає завдання з причиною «не збігається з тим, що я хотіла перевіряти в цій темі», але не каже, що саме мала на увазі, і додає «Потрібно ще обговорити на кафедрі» — дії й об'єкта для правки немає, тож ясність низька. Пропозиція будувалася без брифу Assignment 4 («Exact brief unknown: briefs not readable»), тому відповідь про мету перевірки якраз і визначить, що переробляти. Рішення — уточнити, а не переписувати навмання."
+}

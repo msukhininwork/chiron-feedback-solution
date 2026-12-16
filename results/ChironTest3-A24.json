@@ -1,0 +1,107 @@
+{
+  "id": "ChironTest3-A24",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Маю зустрічну пропозицію для семінару. Нехай кожен принесе коротку історію про допомогу, яку отримав або надав, а ми разом побудуємо на дошці карту зв’язків. Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії. Для мого семінару це була б хороша робота. Можемо записати її як виконаний проєкт Хірона?"
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можемо записати її як виконаний проєкт Хірона?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Нехай кожен принесе коротку історію про допомогу, яку отримав або надав, а ми разом побудуємо на дошці карту зв’язків. Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії. ... Можемо записати її як виконаний проєкт Хірона?",
+      "summary": "Замінити проєкт (інструмент на даних ISSP 2017 з перевіркою на новій країні) семінарською картою зв’язків на дошці з історій студентів і пів сторінки рефлексії та зарахувати це як виконаний проєкт Хірона.",
+      "type": "replace_task",
+      "clarity": 0.95,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -2,
+        "diverse_solutions": -1
+      },
+      "proposal_evidence": [
+        "Each student builds a small social capital mapper from one data file. Given any country in the ISSP 2017 Social Networks module, it computes for each need in the survey the weighted share who would turn first to family, friends, neighbours, colleagues, professionals or nobody",
+        "After the deadline you name a country the student has not run, run the system from a clean copy, recompute one share yourself and check the hypothesis decision follows the stated rule.",
+        "tests one hypothesis the student wrote down in week one about breadth and an outcome the student chose, such as health or happiness, with controls the student defends",
+        "AI log: Each session exported as one file as it happens into logs/YYYY-MM-DD-topic.txt"
+      ],
+      "preserve": [
+        "Інструмент, що запускається на будь-якій країні ISSP 2017 з чистої копії",
+        "Країна після дедлайну від викладача і перерахунок однієї частки та середньої ширини мережі",
+        "Гіпотеза, контролі й правило рішення, зафіксовані в тиждень один до результатів",
+        "Логи роботи з ШІ"
+      ],
+      "acceptable_alternative": "Провести семінар з історіями й картою на дошці як окрему семінарську роботу або як старт бонусу в практикумі 2–3.11: зі спостережень про те, до кого звертаються по допомогу, кожен студент формулює свою гіпотезу й очікувану поведінку для меморандуму першого тижня, а далі перевіряє її на даних ISSP 2017 з перевіркою на країні, яку викладачка назве після дедлайну. Саму розмову з пів сторінкою рефлексії зараховувати як роботу семінару, а не як проєкт Хірона."
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Тривалість захисту на студента в пропозиції не вказана; профіль: 30 студентів і одна пара 80 хв (~2,7 хв на студента) для живого запуску на новій країні — тісно, якщо бонус візьмуть багато. Запропонована заміна сама по собі здійсненна за одну пару, але це інший формат.",
+  "decision": {
+    "version": 2,
+    "decision": "reject_change",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 8.7,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: held_out",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.7,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "reject_change"
+      ],
+      "majority": "reject_change",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякуємо за ідею — карта зв’язків з власних історій студентів звучить як хороше заняття для семінару. Записати її як виконаний проєкт Хірона, на жаль, не вийде: у такому форматі немає інструмента, який можна запустити знову, і немає перевірки на нових даних — ви не зможете після дедлайну назвати країну, запустити систему з чистої копії й перерахувати одну частку самостійно. Пів сторінки рефлексії після спільної розмови також не показують власного рішення студента (гіпотези й контролів, зафіксованих наперед) і його роботи з ШІ.\n\nЩо можна зробити: провести семінар як окрему семінарську роботу і зарахувати його як роботу семінару, або використати його як старт бонусу в практикумі 2–3.11. Тоді зі спостережень на дошці кожен формулює власну гіпотезу (наприклад, чи частіше люди з ширшою мережею звертаються до друзів, а не до родини) й записує її в меморандум першого тижня, а далі перевіряє на даних ISSP 2017. Країну для перевірки ви називаєте після дедлайну, як і зараз. Підійде такий варіант?"
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка пропонує формат «Без завантаження опитування і без окремого інструмента» з пів сторінкою рефлексії й питає «Можемо записати її як виконаний проєкт Хірона?» — це заміна завдання, яка прибирає систему для повторного запуску й перевірку на країні, обраній після дедлайну (held_out −2, вето). Сама ідея семінару цінна, тому замість відмови без пояснень пропонуємо її як семінарську роботу або як старт для гіпотези першого тижня, зберігши перевірку на даних ISSP."
+}

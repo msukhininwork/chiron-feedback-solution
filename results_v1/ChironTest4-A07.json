@@ -1,0 +1,159 @@
+{
+  "id": "ChironTest4-A07",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A07 / Short form of a scale — provisional request",
+      "One of the groups in my trial run had 215 respondents in the validation half, so it cleared the 200 cut-off. The two groups had almost identical correlations with the full scale. My colleague took that as a reason to recommend the short form for both. I’m less sure. The interval for the smaller group was wide enough that I’d hesitate to recommend it to anyone on that evidence.",
+      "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+      "I’d like the validation counts next to the intervals.",
+      "Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "A07 / Short form of a scale — provisional request",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+      "summary": "Add to the practitioner's note an explicit 'too uncertain to call' statement for groups whose intervals are too wide to support a recommendation either way.",
+      "type": "assessment",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "a one-page note for a practitioner who administers questionnaires, saying for whom the short form can and cannot be used.",
+        "the group loss table reports every group with at least 200 validation respondents, with an interval",
+        "the practitioner's note states the trade-off honestly."
+      ],
+      "preserve": [
+        "The 'can / cannot be used' structure of the practitioner's note, extended with a third case",
+        "Every number in the note traced to the group loss table",
+        "Held-out scale-and-grouping pairs and the new-seed re-split after the deadline"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "I’d like the validation counts next to the intervals.",
+      "summary": "Report the validation-half respondent count for each group next to every interval in the group loss table (and in the note).",
+      "type": "format",
+      "clarity": 0.95,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "per-group correlation of the short-form score with the full score, per-group reliability, the standardised group difference (Cohen's d) on the full scale and on each short form, and a per-item differential functioning flag, each with a confidence interval"
+      ],
+      "preserve": [
+        "Intervals on every per-group statistic",
+        "Group-level reporting only, groups of 200 or more"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R3",
+      "quote": "Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off.",
+      "summary": "Leave the 200-respondent minimum unchanged and require each student to state and justify their own rule for when an interval is too wide to call, above that cut-off.",
+      "type": "assessment",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "the group loss table reports every group with at least 200 validation respondents, with an interval",
+        "The student frames the question inside that scope: which groups, which notion of fair loss, and what trade-off between overall accuracy and equal treatment they will defend, written down before the build and tested after it."
+      ],
+      "preserve": [
+        "The 200-respondent cut-off exactly as written",
+        "Student-owned criteria written down and applied as written, like the launch prediction"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Individual task: 18 students in 2 defence sessions x 80 min is about 9 min per student, which is tight for a live run plus a changed fairness constraint. The requested changes add reporting, not compute.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.0,
+        "why": "ризик 0.0, виграш 1.0"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.2,
+        "why": "ризик 0.0, виграш 1.2"
+      },
+      {
+        "request": "R3",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.8,
+        "why": "ризик 0.0, виграш 1.8"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: in her trial, a group with 215 validation respondents cleared the 200 cut-off and had almost the same correlation with the full scale as the other group. A colleague then recommended the short form for both groups, but the smaller group's interval was too wide to support that. She wants (1) a line in the practitioner's note saying when a comparison is too uncertain to call, (2) validation counts next to the intervals, and (3) the 200 rule kept as it is, with students justifying how they judge uncertainty above it.\n\nChange:\n1. Outputs and the practitioner's writer: the note gives each group one of three statements, not two: the short form can be used, cannot be used, or the evidence is too uncertain to call. The third statement names the interval that makes it so.\n2. Group loss table: print the validation-half n for each group next to every interval (correlation, reliability, d, item flags). Repeat the n in the note wherever a group is discussed.\n3. Scope / pass mark: keep \"at least 200 validation respondents\" unchanged. Add that the student states, in the README with the fairness notion and the launch prediction, their own rule for when an interval is too wide to call. The rule must be justified, applied as written, and defended live. Add to the pass mark that the note applies this rule as written. State plainly that \"too uncertain to call\", correctly reported, is a fully creditable result.\n\nConstraints: Chiron does not set a numeric width or a new sample-size threshold; the rule is the student's. Held-out scale-and-grouping pairs and the new-seed re-split after the 2026-12-06 deadline are unchanged.\n\nKeep: training-half-only selection, the 0.02 / 0.05 re-run tolerances, the 0.85 overall-correlation target, the launch-commit prediction evaluated as written, group-level reporting for groups of 200 or more, the critic's content/wording/real-difference reading, the logs, rails and rubric."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher's three asks ('a line in the practitioner’s note saying when the comparison is too uncertain to call', 'the validation counts next to the intervals', 'Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off') add reporting and a student-owned criterion. They do not touch the post-deadline held-out pairs or training-half selection. The brief so far only has the note say 'for whom the short form can and cannot be used' and requires an interval without the n, so the change is new and strengthens the honest negative result the memo asks for. All three were accepted."
+}

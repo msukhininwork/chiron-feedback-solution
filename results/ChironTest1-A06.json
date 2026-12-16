@@ -1,0 +1,62 @@
+{
+  "id": "ChironTest1-A06",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A06 — approve. Місце на захисті під цей проєкт залишила."
+    ]
+  },
+  "teacher_stance": "approve",
+  "stance_quote": "A06 — approve.",
+  "requests": [],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "The teacher has already reserved a defence slot for this project ('Місце на захисті під цей проєкт залишила'). The proposal does not state per-student defence minutes.",
+  "decision": {
+    "version": 2,
+    "decision": "close_approved",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160,
+      "minutes_per_student_available": 6.7,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "close_approved"
+      ],
+      "majority": "close_approved",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "A06 (Forecast who can drive an imagined-movement BCI) закрито як схвалене без правок: «A06 — approve». Викладачка вже залишила місце на захисті під цей проєкт, тож бриф іде в роботу в поточній редакції."
+  },
+  "teacher_note": null,
+  "rationale": "The feedback is a plain approval ('A06 — approve.') with no requests. The teacher has already planned the defence ('Місце на захисті під цей проєкт залишила'), so the case is closed and logged with nothing sent to Chiron."
+}

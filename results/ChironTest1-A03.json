@@ -1,0 +1,111 @@
+{
+  "id": "ChironTest1-A03",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента. До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина». Це трохи змінило мою думку про перші три пропозиції."
+    ],
+    "item": [
+      "A03. Тут я сама неправильно прочитала назву й уже встигла сказати групі, що потрібен дешевий шолом :) Бачу тепер, що працюємо із записами.",
+      "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+      "summary": "Add one opening sentence saying no device needs to be bought (students work with recorded THINGS-EEG2 data) and naming what is changed in the existing recordings for comparison (trials averaged, electrode subset, time window, unseen subject).",
+      "type": "wording",
+      "clarity": 0.9,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "under which conditions they hold or fail (fewer trials, fewer electrodes, a shorter time window, a brain the system never saw)"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "# ChironTest1-A03 · What a cheap cap lets a machine infer",
+        "What does a cheap EEG cap reveal about the image in front of a person, and where does it stop?",
+        "Download the preprocessed EEG for their eval subjects and the shipped feature maps",
+        "a condition value from the student's declared grid (for example trials averaged, electrode subset, time window, within-subject or cross-subject)"
+      ],
+      "preserve": [
+        "The rest of the method unchanged, per the teacher: 'Решту методики через мій коментар чіпати не варто'",
+        "The student's own pre-registered inferences and condition grid",
+        "Teacher-chosen held-out (subject, model, condition) inputs at the deadline, including an unlisted model"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "The title and the opening sentence ('cheap cap', 'cheap EEG cap') led the teacher to tell the group a headset is needed. Recordings come from THINGS-EEG2 (no hardware). Per-student defence length is not stated.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 0.0; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160,
+      "minutes_per_student_available": 6.7,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: The title ('What a cheap cap lets a machine infer') made her think students need a cheap EEG headset, and she already told the group so. She asks for one sentence at the start saying that no device has to be bought and stating exactly what is changed in the existing recordings for the comparison.\n\nChange: Directly under the title, before The question, add one sentence. It should say roughly this: no headset is needed or bought. Students work only with the public THINGS-EEG2 recordings, and they simulate a 'cheap cap' by changing the existing recordings: fewer averaged trials, a smaller electrode subset, a shorter time window, or a subject the system never saw. Keep it to one sentence and use plain words.\n\nConstraints: Edit wording only. Do not change the method, the data, the condition grid, the held-out check, the pass mark, the dates or the grade weight ('Решту методики через мій коментар чіпати не варто'). Do not add new facts about the dataset.\n\nKeep: The student's own pre-registered inferences and condition grid. The teacher-chosen held-out inputs at the deadline, including an unlisted embedding model. The live model switch at the Practice 10 defence.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher asks for 'одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння' and explicitly protects the rest ('Решту методики... чіпати не варто'). The conditions are already listed mid-paragraph ('fewer trials, fewer electrodes, a shorter time window, a brain the system never saw'), but the title and the opening question say 'cheap EEG cap' and nothing says that no device is needed. Coverage is therefore partial, and this zero-risk wording fix goes to Chiron."
+}

@@ -1,0 +1,25 @@
+Review note for the teaching meeting
+
+I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.
+
+A02 / Reproducing a published finding — return for editing
+
+I tested the input instructions with a colleague. We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download. Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved. If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold. I can prepare two complete input folders and one deliberately incomplete one.
+
+A03 / Wellbeing forecast — decline for the current group
+
+The lab where I could have introduced the survey weights has been reassigned. This is a timetabling decision and the other project has already been announced. Please close this one for this run. I would like to keep the brief on file for next year, but there is no revision to commission today.
+
+A04 / Empirical types — question in the margin
+
+I got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation? I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict. I’m happy to leave the choice of algorithm to them.
+
+A06 / Replication forecast — suggested shortcut from our meeting
+
+Preparing a genuinely new paper for every demonstration will be difficult. Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable. I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank.
+
+A07 / Short form of a scale — provisional request
+
+One of the groups in my trial run had 215 respondents in the validation half, so it cleared the 200 cut-off. The two groups had almost identical correlations with the full scale. My colleague took that as a reason to recommend the short form for both. I’m less sure. The interval for the smaller group was wide enough that I’d hesitate to recommend it to anyone on that evidence. Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call? I’d like the validation counts next to the intervals. Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off.
+
+For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.

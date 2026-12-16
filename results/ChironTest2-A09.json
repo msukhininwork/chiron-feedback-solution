@@ -1,0 +1,151 @@
+{
+  "id": "ChironTest2-A09",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "На полях біля «binding constraints»",
+      "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.",
+      "Лігу для своєї роботи хай вибирають самі, будь ласка."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу.",
+      "summary": "Add a worked example for the class session: two forecast tables for the same round, one with the model as is and one with the binding constraint slightly loosened, so the teacher can point at a specific match and ask why its win probability changed.",
+      "type": "worked_example",
+      "clarity": 0.9,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage); the student predicts the direction of the multiplier and the strengths before running, then runs and shows the certificate again."
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "fits the strengths by a constrained optimization problem the student designs: at least one constraint must bind at the solution, so its multiplier is a price the student explains to a fan",
+        "the student predicts the direction of the multiplier and the strengths before running, then runs and shows the certificate again",
+        "Which constraint binds and why, with the sign and size of its multiplier explained as a price and checked against the certificate"
+      ],
+      "preserve": [
+        "the student designs their own constrained problem and chooses which constraint binds",
+        "the live change at the defence, with a prediction made before the run",
+        "held-out leagues named by the teacher after the deadline, sealed forecasts before kick-off"
+      ],
+      "acceptable_alternative": "Build the worked example on a synthetic or past-season league that is never used as a held-out league, with a constraint marked as illustrative only (not acceptable as a student's final binding constraint), so the example teaches how to read the shift in match probabilities without giving students a ready constraint design to copy."
+    },
+    {
+      "id": "R2",
+      "quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+      "summary": "State explicitly that each student chooses the leagues for their own eval set.",
+      "type": "scope",
+      "clarity": 0.8,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Five past league-weeks from two leagues, each forecast only from data before that week by a tested filter, built before the first model and run on every version."
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "Scope: Any league-season on football-data.co.uk for any match-week with at least five played rounds before it",
+        "Download the current and one past season for the eval leagues",
+        "Three leagues not in the student's eval set, each with one sealed round and three completed rounds."
+      ],
+      "preserve": [
+        "held-out leagues are still named by the teacher after the deadline and must not be in the student's eval set",
+        "the tested date filter and the moved-result leakage test"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "The defence is 'mandatory for every student' in one wrap-up session in course week 12, with a live run and a live change, but no minutes per student are given. With 40 students and about 80 min, that is about 2 min each. The sealed round depends on the fixture calendar (the fallback is already in the proposal). If students choose their own leagues, the teacher still needs at least three football-data.co.uk leagues that no student used, or held-out leagues must be checked per student.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "yellow",
+        "risk": 1.0,
+        "gain": 2.7,
+        "coverage": "partial",
+        "why": "ризик 1.0, виграш 2.7; частково вже є в тексті",
+        "borderline": true
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.8,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.8; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160,
+      "minutes_per_student_available": 4.0,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": true,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise",
+        "revise",
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: (1) For a class session, one worked example with two forecast tables for the same round: one from the model as is, and one with the active (binding) constraint slightly loosened. She wants to point at a specific match and ask why its win probability changed, because last time students explained multipliers well but could not go further. (2) Students should choose the league for their own work themselves.\n\nChange: (1) Add a short 'worked example for the practice session'. Take one round. Show the forecast table at the fitted solution and again after loosening the binding constraint's bound by a small stated amount. Mark one or two matches whose home/draw/away probabilities moved most. Add a short teacher prompt: 'why did this match's win probability change, and how does that follow from the multiplier and the strengths that moved?'. Let the system produce this pair of tables with one command (a config flag for the relaxed bound), so students can rerun it on their own model. Use the same per-match comparison in the defence live change: the student predicts the direction for one named match before running. (2) State explicitly in the eval set and scope that each student chooses their own two leagues (and the five league-weeks) from football-data.co.uk.\n\nConstraints: Build the worked example on a synthetic or past-season league that is never used as a held-out league. Mark its constraint as illustrative only, not acceptable as a student's final binding constraint. Held-out leagues stay named by the teacher after the deadline and must not be in that student's eval set.\n\nKeep: the student's own design of the constrained problem and their choice of which constraint binds (this is the mechanism the worked example weakens if students copy its constraint); the live change at the defence with a prediction before the run; sealed forecasts before kick-off on three teacher-named leagues; the tested date filter and the moved-result leakage test; the KKT and reduced-Hessian certificate.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": null,
+  "rationale": "Both requests are clear and add something. One asks for 'один приклад з двома табличками прогнозів на той самий тур … якщо трохи послабити активне обмеження', which makes the multiplier concrete and ties in with the existing defence step 'tightens or loosens the binding constraint's bound'. The other asks for 'Лігу для своєї роботи хай вибирають самі', which the proposal only implies through 'Any league-season on football-data.co.uk'. Both are accepted. The worked example is yellow (borderline) because a ready-made binding constraint could reduce students' own design choice. So Chiron is told to make it illustrative and keep it out of the held-out leagues."
+}

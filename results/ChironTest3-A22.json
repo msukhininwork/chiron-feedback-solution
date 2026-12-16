@@ -1,0 +1,146 @@
+{
+  "id": "ChironTest3-A22",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Думки після читання, можливо, я пропустила потрібний абзац. Приходить до мене студент з прогнозом на 2036 рік. Він дуже добре розповідає, чому сценарій правдоподібний, і мені особисто близька його інтерпретація. За що конкретно я сьогодні поставлю бал? До 2036-го ми обоє не чекатимемо :)",
+      "У тексті далі бачила слово back-cast. Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де. Поки що не розсилаю групі."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де. Поки що не розсилаю групі.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "За що конкретно я сьогодні поставлю бал? До 2036-го ми обоє не чекатимемо :)",
+      "summary": "Викладачка питає, що саме оцінюється зараз, якщо сам прогноз на 2036 рік перевірити неможливо.",
+      "type": "assessment",
+      "clarity": 0.8,
+      "structural": false,
+      "coverage": "full",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Pass mark: Pass (at least 10/20) when all three recomputed numbers fall inside the sampling interval the student reports, the back-cast range covers the observed latest-wave value for at least two of the three measures and the range width is printed, and the single-wave country produces a refusal, not a number."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Test: Three checks, all on the deadline commit run from a clean clone on the held-out country. (1) Re-run: the teacher recomputes three numbers from the same survey file and compares them with the numbers file. (2) Back-cast: the system hides the latest wave, forecasts it from earlier waves, and prints the forecast range next to the observed value for each of the three measures. (3) Refusal: the system is run on one country with a single wave and must stop with a stated reason.",
+        "Rubric (graded on the log)."
+      ],
+      "preserve": [
+        "Оцінювання за відтворенням чисел, back-cast і відмовою, а не за правдоподібністю сценарію 2036"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де.",
+      "summary": "Додати покроковий приклад back-cast для однієї країни: яка хвиля прихована, що фіксується (комітиться) до її відкриття і що з чим порівнюється.",
+      "type": "worked_example",
+      "clarity": 0.9,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Back-cast: the system hides the latest wave, forecasts it from earlier waves, and prints the forecast range next to the observed value for each of the three measures."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "The system tests itself: it hides the latest wave, forecasts it from the earlier ones and prints the error.",
+        "The student verifies: ... The back-cast is run on data that excludes the latest wave, with no leakage",
+        "backcast/ with the error table"
+      ],
+      "preserve": [
+        "Back-cast на хвилі, якої метод не бачив (без витоку)",
+        "Країну для held-out обирає викладач після дедлайну; ще одну називає на захисті",
+        "Вибір студентом пунктів і логіки проєкції; приклад лише ілюструє, не задає метод"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Тривалість захисту на студента не вказана. Профіль: 30 студентів, одна пара 80 хв (~2,7 хв на студента), а захист вимагає живого запуску на новій країні й зміни припущення — ризиково, якщо бонус оберуть багато студентів. Реєстрація в GESIS/WVSA і робота з повним файлом EVS/WVS у Colab — помірний ризик.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": true,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "point",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "full",
+        "why": "уже є в завданні — показати викладачу де",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 2.2,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 2.2; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.7,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: \"Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює?\" — a literal, step-by-step back-cast walk-through for one country. She cannot see what she grades today when the forecast is for 2036.\n\nChange: Add a short worked example (a boxed paragraph or a 4-row table) right after the Test paragraph in \"The outcome and its test\", using the reserved example country (Poland, already excluded from eval and held-out). Spell out: (1) which waves exist for that country in the file and which one is hidden (the latest wave); (2) what the system writes and commits before the hidden wave is opened — the central value and range for believing, belonging and practising, produced by the student's method from the earlier waves only, with the commit hash; (3) what is then compared — that range vs the observed weighted value of the hidden wave for each of the three measures, the printed error and range width; (4) how this maps to the pass mark (range covers the observed value for at least two of three measures). Add one sentence stating plainly that the grade is for the back-cast, the re-run of three numbers and the refusal, not for whether the 2036 scenario is plausible or agrees with the reader's interpretation.\n\nConstraints: Use placeholders or values taken from the file for wave years and numbers; do not invent survey figures. The example illustrates the procedure only and must not prescribe the items or projection logic, which remain the student's choice. The forecast for the hidden wave must be fixed before that wave is read (no leakage).\n\nKeep: the held-out country chosen by the teacher after the deadline and run from a clean clone; the live country at the defence; the three-number recomputation; the single-wave refusal; the eval set and the weekly pass log.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": "Що саме оцінюється сьогодні, вже є в розділі «The outcome and its test», рядок Pass mark: «Pass (at least 10/20) when all three recomputed numbers fall inside the sampling interval the student reports, the back-cast range covers the observed latest-wave value for at least two of the three measures … and the single-wave country produces a refusal». Тобто бал ставиться не за правдоподібність сценарію 2036, а за перевірку на хвилі, яку метод не бачив, відтворення трьох чисел і коректну відмову. Покрокового прикладу back-cast на одній країні в тексті справді немає — попросили Хірона додати його поруч із цим абзацом.",
+  "rationale": "Викладачка прямо питає «За що конкретно я сьогодні поставлю бал?» — це вже описано в Pass mark (back-cast, перерахунок трьох чисел, відмова), тому R1 — вказівка, де це є. Прохання «на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює» в тексті покрито лише загально («hides the latest wave, forecasts it from earlier waves»), тож R2 — правка; вона робить перевірку на нових даних зрозумілішою і нічого не послаблює."
+}

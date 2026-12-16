@@ -1,0 +1,148 @@
+{
+  "id": "ChironTest5-A05",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Мій коментар до пункту про здачу: мені для лекції насправді потрібна одна якісна ілюстрація наближення функції. Я надішлю свою функцію всім. Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду. Можна так спростити?"
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можна так спростити?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "мені для лекції насправді потрібна одна якісна ілюстрація наближення функції. Я надішлю свою функцію всім.",
+      "summary": "Додати до здачі векторний графік наближення однієї функції, яку викладачка надішле всім, — як ілюстрацію для лекції.",
+      "type": "format",
+      "clarity": 0.85,
+      "structural": false,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Outputs: A certificate folder per pair: coefficients, approximations, error table with fitted rate, Bessel table, completeness verdict with certificate, and one paragraph for a reader who has heard that 'any sound is a sum of waves'."
+      ],
+      "preserve": [
+        "the teacher's function is an extra, announced target, not one of the eight held-out pairs",
+        "the plot is produced by the student's own approximator from the submitted commit"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду.",
+      "summary": "Зробити графік єдиною здачею: без репозиторію, без запуску на нових парах і без зміни входу під час оцінювання.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -2,
+        "diverse_solutions": -1
+      },
+      "proposal_evidence": [
+        "After the deadline the teacher gives eight target-system pairs the student has not seen",
+        "All re-run by the TA from a clean clone with no model.",
+        "Repository: GitHub repository with the three prompts as files, the Python package, the eval set with references and sources",
+        "AI log: Every AI session exported as one text file as it happens into an ai-log folder named by date",
+        "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out pair, the student runs the approximator, explains the decay rate or the orthogonal element, and makes one live change (drops one element from the system) and reruns"
+      ],
+      "preserve": [
+        "8 held-out target-system pairs chosen after the deadline, run by the TA from a clean clone",
+        "repository, AI log and weekly reflections in the hand-in",
+        "student's choice of quadrature and Gram-Schmidt family"
+      ],
+      "acceptable_alternative": "Викладачка не відкриває репозиторіїв і не змінює вхід: прогін 8 прихованих пар з чистого клону вже робить асистент (за пропозицією), а викладачці в здачу додається лише окремий векторний графік для її функції. Репозиторій, лог і прихована перевірка лишаються, щоб оцінювалась робота системи на нових даних, а не один готовий малюнок."
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": 10,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Захист — 10 хв на студента в туторіалі 2026-12-18; профіль: 28 студентів, 1 сесія по 80 хв, 1 асистент на чисті прогони. Дані GHCN-Daily публічні; навантаження на викладачку — головна причина відгуку.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": true,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 0.0",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 8.3,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: held_out",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "needed_min": 280,
+      "available_min": 80,
+      "ratio": 3.5,
+      "constraint": "Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: (R1) she needs one high-quality illustration of function approximation for her lecture; she will send her own function to all students.\nChange: Add to the hand-in one vector-format plot (SVG or PDF) of the N-term approximation of the teacher's function, produced by the student's own approximator from the submitted commit, with the system and the list of N stated in the caption. Add the teacher's function to the inputs as an announced extra target with a release date; it is not one of the eight held-out pairs and does not count toward the pass mark. Make clear in The check that the teacher reads the plot and certificates, while the clean-clone run of the held-out pairs is done by the TA.\nConstraints: Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check.\nKeep: the repository, AI log and weekly reflections in the hand-in; the eight held-out target-system pairs chosen after the deadline and re-run by the TA from a clean clone, pass mark 6 of 8; the student's choice of quadrature and Gram-Schmidt family; the completeness verdict with its certificate."
+  },
+  "teacher_note": "Дякуємо! Векторний графік для вашої функції додаємо до здачі: студенти побудують його своїм апроксиматором, і у вас буде ілюстрація для лекції. Залишити у здачі лише цей графік ми не пропонуємо: тоді всі здають один малюнок для однієї наперед відомої функції, і зникає перевірка, що система працює на нових парах, обраних після дедлайну, а також лог роботи з ШІ. Альтернатива, що знімає з вас роботу з репозиторіями: прогін восьми прихованих пар з чистого клону вже робить асистент, а ви отримуєте графік і короткі сертифікати, без відкривання репозиторіїв і без зміни входу.",
+  "rationale": "Справжня потреба викладачки — «одна якісна ілюстрація наближення функції» для лекції; її можна дати як додатковий графік, не чіпаючи перевірки, тому R1 прийнято. Друга частина — «залишимо у здачі тільки графік» і «Репозиторії відкривати й змінювати вхід при оцінюванні не буду» — прибирає 8 прихованих пар після дедлайну та лог, тобто вето за held_out; викладачці запропоновано, щоб чисті прогони лишились на асистентові, як уже передбачено в пропозиції."
+}

@@ -1,0 +1,111 @@
+{
+  "id": "ChironTest2-A01",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "09:35 — взяли пшеницю за 2021-й. У Держстату рядок «Вінницька область», у нашому файлі з координатами — «Вінниця». Після першого злиття таблиць маємо нуль рядків :)",
+      "А тепер думаю, що якби в нас загубилась одна область, я б цього на захисті взагалі не помітила. Задачу вони розв’яжуть, сертифікат зійдеться, а куди подівся врожай цілої області?",
+      "Повертаю на доопрацювання. Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?"
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Повертаю на доопрацювання.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?",
+      "summary": "Before the AMPL solve, the pipeline must output an explicit region-to-node mapping table plus a list of unmatched regions/nodes, and this must appear in the example input data.",
+      "type": "data",
+      "clarity": 0.9,
+      "structural": true,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "table_builder: Prompt plus code that turns the downloaded Derzhstat harvest table and the customs export table into the scenario file and the observed 2022 split, recording source, date and every cleaning step"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "convert it to the supply vector with the source row and date recorded in the file header",
+        "map offices to ports and crossings with the mapping recorded",
+        "two (commodity, year, closure list) combinations from the allowed list that the student has not run, built by the student's pipeline from the raw tables",
+        "every solved plan comes with a primal and dual solution that your published exact-arithmetic checker verifies"
+      ],
+      "preserve": [
+        "held-out scenarios built by the student's pipeline from the raw tables after the deadline",
+        "the exact-arithmetic certificate checker and six-decimal reproduction",
+        "the student's own choice of model form and resilience measure"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": 10,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Defence is 10 min per student individually; 40 students vs 2 x 80 min. Data: Derzhstat/customs naming mismatches (oblast names) are a real cleaning risk the request addresses. AMPL student licence + HiGHS/NEOS are fine.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 2.7,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 2.7; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "needed_min": 400,
+      "available_min": 160,
+      "ratio": 2.5,
+      "constraint": "Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: In a trial run the Derzhstat row 'Вінницька область' did not match 'Вінниця' in the coordinates file, and the first table join returned zero rows. The teacher worries that a whole oblast could silently drop out while the certificate still passes. Before AMPL is run, she wants to see which oblast was bound to which node and what was left unmatched, and she wants this shown in the example input data.\n\nChange: Make table_builder write a mapping report before any solve: one row per Derzhstat region with its source row name, the node it was matched to, and how it was matched (exact or manual alias). Add a separate list of unmatched regions and unmatched nodes, and give the total supply covered by the match against the table total. Add this report to the example input data and to the published scenario format. Add a stop rule: the planner does not run while any region with non-zero harvest is still unmatched, unless the student gives a written reason in the README. Add one eval instance with a deliberate naming mismatch (e.g. 'Вінницька область' vs 'Вінниця') that the system must flag. Make the mapping report part of each held-out run, so the teacher reads it before the certificate.\n\nConstraints: Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check.\n\nKeep: held-out scenarios built by the student's pipeline from the raw tables after the deadline; the exact-arithmetic certificate checker and six-decimal reproduction; the student's own choice of model form and resilience measure; the source URL and date in every instance file header."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher returns the task ('Повертаю на доопрацювання') with one clear, constructive request: 'перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари'. The proposal only mentions recording 'every cleaning step', so coverage is partial. The change makes the pipeline easier to trace and makes held-out runs on raw tables more reliable, so it is accepted. The engine also flags that 10-minute individual defences for 40 students (400 min) do not fit in 160 min, which goes to Chiron as a constraint."
+}

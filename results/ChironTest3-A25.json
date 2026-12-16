@@ -1,0 +1,146 @@
+{
+  "id": "ChironTest3-A25",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?",
+      "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.",
+      "Гляньте, будь ласка, щоб і в заголовку не було про вибір. До самого розрахунку питань немає."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Правка до підпису під графіком.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.",
+      "summary": "Підпис під графіком має описувати частку бездітних до 40 (прогноз для молодших когорт, фактичні частки для тих, кому вже є 40) без тверджень про вибір.",
+      "type": "wording",
+      "clarity": 0.95,
+      "structural": false,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "A half page explains the result for a general reader with the deinstitutionalization reading as the mechanism.",
+        "first it turns the numbers into a half page for a general reader using the deinstitutionalization reading for the mechanism, using only numbers from the numbers file, confirmed by a diff check; then it attacks its own draft (postponement versus forgoing, migration, war and displacement, changes in HFD coverage, whether older cohorts are a fair guide)",
+        "Outputs: A one-page result for a general reader: the observed childlessness curves by cohort, the projection with a range for the incomplete cohorts"
+      ],
+      "preserve": [
+        "Розрахунок, проєкція з діапазоном і back-cast без змін («До самого розрахунку питань немає»)",
+        "Розрізнення спостережених (до 40) і спрогнозованих когорт",
+        "Числа лише з numbers file з diff-перевіркою"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір.",
+      "summary": "Заголовок (сторінки/графіка) також не має говорити про вибір.",
+      "type": "wording",
+      "clarity": 0.9,
+      "structural": false,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "**The question.** Will the people now in their twenties in your country have children by forty, and how sure can anyone be?"
+      ],
+      "preserve": [
+        "Відкрите питання завдання (чи матимуть діти до сорока і наскільки це певно)"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Тривалість захисту на студента не вказана; профіль: 30 студентів і одна пара 80 хв (~2,7 хв на студента) для живого запуску на новій країні — тісно, якщо бонус оберуть багато. Наявність ≥15 завершених когорт для України в HFD не підтверджена (у тексті це перевірка першого тижня).",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 0.0",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 0.0",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.7,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: In the mock run the group captioned the chart \"this cohort more often chooses not to have children\"; she would mark that down — the data say nothing about who chose what. Captions and the title must describe shares, not choices. \"До самого розрахунку питань немає\" — no questions about the calculation.\n\nChange: (1) Add a wording rule for the writer and the reader page: for cohorts not yet 40, the caption states the projection, e.g. \"By the projection, the share of women in this cohort who will have no child by age 40 is higher than in the previous cohort\" — with the direction taken from the numbers file; for cohorts already 40, the caption gives the observed shares. (2) Ensure the page title and chart title contain no words about choice, preference or deciding (e.g. 'choose', 'opt', 'decide', 'prefer'). (3) Add this as a done-criterion for the writer and a check for the critic: flag any sentence that attributes intention or choice to a cohort; the deinstitutionalization reading may appear only as a labelled interpretation in the limitations/mechanism paragraph, not in captions or titles.\n\nConstraints: The direction in the caption (higher/lower/about the same) must follow the projection and its range; if the range overlaps the previous cohort's value, say the difference is not clear. Do not change the calculation, projection method, back-cast or tests.\n\nKeep: the projection with a range, the five-cohort back-cast and error table, the held-out country chosen after the deadline, the thin-country refusal, the numbers-only-from-the-numbers-file diff check, and the clear split between observed (age 40 reached) and projected cohorts.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить лише формулювання: «Звідки ми знаємо, хто що обирав?» і «щоб і в заголовку не було про вибір», прямо зазначивши «До самого розрахунку питань немає». Правка не зачіпає ні проєкцію, ні back-cast, ні перевірку на новій країні, тож обидва запити прийнято; умову «Звісно, якщо саме це показує прогноз» передано Хірону як обмеження."
+}

@@ -1,0 +1,121 @@
+{
+  "id": "ChironTest1-A04",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Ми поговорили з групою.",
+      "Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень.",
+      "На парі обговоримо, чи переконує аргумент авторів.",
+      "Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист.",
+      "Можна повернути мені завдання в такій редакції?",
+      "Щоб не було плутанини: читати код зі статті можна.",
+      "Здавати свій код або якийсь результат на іншій моделі я не планувала."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можна повернути мені завдання в такій редакції?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень. На парі обговоримо, чи переконує аргумент авторів.",
+      "summary": "Замінити проєкт на читання однієї статті з однією заданою моделлю та обговорення на парі, чи переконує аргумент авторів, і повернути це як завдання Хірона.",
+      "type": "replace_task",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -2,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -1,
+        "diverse_solutions": -2
+      },
+      "proposal_evidence": [
+        "Each student frames this question for a reader who meets the claim that AI thinks like us: which similarity to test (how surprising a word is, how it relates to the words before it, how deep the sentence structure is), which brain signal to test it on, and which rival explanations the baseline must contain before the model gets credit.",
+        "At the deadline the teacher releases four pairs the student never ran, one with a model not on the student's list; the frozen system returns outputs within 24 hours and the teacher re-runs them from a clean Colab.",
+        "The claim, the features, the rivals and the success criteria are the student's, written in protocol.md and config before the first checkpoint and frozen at the deadline."
+      ],
+      "preserve": [
+        "Питання, чи переконує аргумент про подібність мовних і мозкових представлень, — воно лишається центральним",
+        "Власна заява студента і власні конкуруючі пояснення в baseline",
+        "Новий вхід (суб'єкт або модель), який обирає викладач після дедлайну"
+      ],
+      "acceptable_alternative": "Зробити статтю основою, а не заміною: одна задана модель для всіх і код статті як стартова точка, але кожен студент обирає одне конкуруюче пояснення для baseline, а після дедлайну запускає той самий код на суб'єкті, якого назве викладачка, і на парі пояснює, чи тримається аргумент авторів. Якщо заважає саме збіг із іншим захистом — перенести A04 на тиждень без захисту. Якщо потрібне саме читання й обговорення — це доречна активність курсу, але як проєкт Хірона A04 тоді краще просто відхилити."
+    },
+    {
+      "id": "R2",
+      "quote": "Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист. Здавати свій код або якийсь результат на іншій моделі я не планувала.",
+      "summary": "Прибрати всі власні запуски студентів: не здавати код і не отримувати результат на іншій моделі; дозволено лише читати код статті.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -2,
+        "diverse_solutions": -1
+      },
+      "proposal_evidence": [
+        "The student's frozen system returns its results JSON within 24 hours. The teacher re-runs the same pairs from a clean Colab on CPU following the README; the gain must reproduce within 0.005 against the submitted output",
+        "the student switches the model size live and predicts whether the gain rises or falls before the result appears"
+      ],
+      "preserve": [
+        "Хоча б один запуск на вході, який викладач обирає після дедлайну",
+        "Видимий лог роботи з ШІ"
+      ],
+      "acceptable_alternative": "Звести власну частину до мінімуму, а не до нуля: без власного пайплайна, лише код статті з конфігом студента (обране конкуруюче пояснення, seed); один запуск на суб'єкті, якого викладачка називає після дедлайну, і коротке пояснення на парі без живої зміни моделі. Це знімає більшу частину навантаження на тиждень іншого захисту, але лишає перевірку на нових даних."
+    }
+  ],
+  "feasibility_notes": "Викладачка посилається на навантаження: «на цьому тижні ще інший захист». За профілем: 24 студенти, 1 асистент, захист — 2 сесії по 80 хв (≈ 6–7 хв на студента). Поточна редакція має захист на Practice 8 (course week 6) з живою зміною моделі, а це важко вмістити в тиждень з іншим захистом.",
+  "decision": {
+    "decision": "reject_change",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "reject",
+        "risk": 9.2,
+        "gain": 0.0,
+        "why": "вето: open_question, held_out"
+      },
+      {
+        "request": "R2",
+        "verdict": "reject",
+        "risk": 8.3,
+        "gain": 0.0,
+        "why": "вето: held_out"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякуємо, що обговорили з групою. Повернути A04 саме в такій редакції як проєкт Хірона, на жаль, не вийде. Якщо всі читають одну статтю з однією моделлю і не запускають нічого свого, зникають дві речі, заради яких існує завдання: власне рішення студента (яку подібність перевіряти і які конкуруючі пояснення врахувати) і перевірка на нових даних, які ви обираєте після дедлайну. Тоді немає чого перезапускати чи захищати, лишається обговорення готового аргументу.\n\nРозуміємо, що головна проблема — інший захист того ж тижня. Можемо запропонувати легшу версію: стаття й одна модель для всіх як основа, код статті як стартова точка (свій пайплайн не потрібен). Кожен студент додає одне конкуруюче пояснення в baseline, а після дедлайну запускає цей код на суб’єкті, якого назвете ви, і на парі коротко пояснює, чи тримається аргумент авторів, без живої зміни моделі. Інший варіант — перенести A04 на тиждень без захисту. Якщо ж вам потрібне саме читання й обговорення, це цілком доречно на парі, але тоді A04 як проєкт Хірона краще просто відхилити. Це ваше право."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher asks to turn the project into reading one paper with one model ('Я б дала їм одну модель і одну статтю') and to drop all student runs ('Власні запуски я би зняла взагалі'). The addendum confirms there will be no code and no result on another model ('Здавати свій код або якийсь результат на іншій моделі я не планувала'). That removes the student's own claim and rival baseline and the teacher-chosen held-out pairs released at the deadline, which triggers vetoes on held_out and open_question for both requests. The reply keeps her real constraint, the clash with another defence that week ('на цьому тижні ще інший захист'), and offers a lighter paper-based version, a different week, or declining A04."
+}

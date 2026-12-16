@@ -1,0 +1,80 @@
+{
+  "id": "ChironTest2-A07",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A07 / change. З другим етапом у такому вигляді не встигнемо. Пишу з дороги, детальніше зможу завтра."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "A07 / change. З другим етапом у такому вигляді не встигнемо.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "З другим етапом у такому вигляді не встигнемо. Пишу з дороги, детальніше зможу завтра.",
+      "summary": "Змінити другий етап (launch + 2 тижні), бо в нинішньому обсязі група не встигне; що саме скоротити чи перенести — не сказано.",
+      "type": "scope",
+      "clarity": 0.3,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "launch + 2 weeks, Sunday 23:59 Kyiv (course week 9 of the next run): Final tag; Newton and a second first-order method added; convergence curves against theory; full leave-one-station-out and the perturbation test on all eval days; the chosen product rendered; README; reflection without AI",
+        "Two weeks, individual, in place of Homework II."
+      ],
+      "preserve": [
+        "Three held-out city-days named by the teacher after the deadline, one in a new city, with full leave-one-station-out",
+        "The student's own choice of angle, second source, loss and model",
+        "Non-quadratic objective and the certificate (gradient norm, Hessian eigenvalues)",
+        "The perturbation (leakage) test"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Другий етап справді щільний: Newton + другий метод першого порядку + криві збіжності + повний leave-one-station-out і тест збурення на чотирьох city-day за один тиждень. Захист обов'язковий для 40 студентів у практичному занятті тижня 10; у профілі 2 сесії по 80 хв — ризик часу.",
+  "decision": {
+    "decision": "clarify",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "clarify",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ясність 0.3 < 0.5"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякую, деталі можна й завтра. Одне питання, щоб знати, що міняти: на другому етапі не вистачає часу на сам обсяг (Newton + другий метод першого порядку + криві збіжності) чи на строк — тобто краще прибрати частину роботи, чи дати на етап ще тиждень?"
+  },
+  "teacher_note": null,
+  "rationale": "Відгук каже лише, що «З другим етапом у такому вигляді не встигнемо», а деталі будуть пізніше («детальніше зможу завтра»), тож незрозуміло, що саме скорочувати; ясність 0.3, рушій дав clarify. Другий етап у пропозиції справді щільний (Newton, другий метод, криві збіжності, повний leave-one-station-out і тест збурення за тиждень), тому питання про вибір між обсягом і строком визначає, яку правку робити."
+}

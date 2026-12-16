@@ -1,0 +1,163 @@
+{
+  "id": "ChironTest4-A02",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A02 / Reproducing a published finding — return for editing",
+      "We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download.",
+      "Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”.",
+      "Please give the student an example of each outcome and say what evidence should be saved.",
+      "If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold.",
+      "I can prepare two complete input folders and one deliberately incomplete one."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "A02 / Reproducing a published finding — return for editing",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved.",
+      "summary": "Add 'insufficient documentation' as a separate, creditable outcome next to 'the numbers disagree', with one example of each outcome and a list of the evidence the team must save for it.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "the headline effect must land within the stated tolerance of the published value, or the discrepancy must be real, confirmed by your own re-run.",
+        "No invented data to fill gaps when a variable is missing; the engine reports the gap instead",
+        "Scope: Any psychology study with respondent-level data and a codebook on OSF or in the Journal of Open Psychology Data"
+      ],
+      "preserve": [
+        "The two existing outcomes of check 1 (within tolerance / discrepancy confirmed by the teacher's re-run)",
+        "The rail that the engine reports a gap instead of inventing data",
+        "Held-out papers chosen by the instructor after the deadline",
+        "The team's own choice of defensible specifications, defended live"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold.",
+      "summary": "Point the reader to the paragraph where the existing tolerance and the teacher's re-run already handle a genuine numerical discrepancy; do not add a new threshold.",
+      "type": "wording",
+      "clarity": 0.9,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Test: (1) Reproduction: the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding, or, where it does not, the teacher's independent re-run of the same test on the same file gives the team's number, confirming a real discrepancy."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding, or, where it does not, the teacher's independent re-run of the same test on the same file gives the team's number, confirming a real discrepancy."
+      ],
+      "preserve": [
+        "The 0.02 tolerance and the rounding rule exactly as written",
+        "Confirmation of a discrepancy by the teacher's independent re-run"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R3",
+      "quote": "I can prepare two complete input folders and one deliberately incomplete one.",
+      "summary": "Make the held-out check three teacher-prepared input folders, two complete and one deliberately incomplete, so the 'insufficient documentation' outcome is tested on unseen input.",
+      "type": "data",
+      "clarity": 0.8,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "The held-out check. Chosen by: the instructor. How many: Three papers with open data, inside the scope and not in the team's eval set. When: 2026-12-15, after the deadline of 2026-12-13.",
+        "Inputs: A folder with the downloaded data file and codebook, plus a short input sheet: the paper's headline claim, the published statistic, the variables named in the paper.",
+        "Pass mark: Pass when check 1 holds on at least two of three held-out papers and checks 2 and 3 hold on all three."
+      ],
+      "preserve": [
+        "Held-out folders handed over only on 2026-12-15, after the deadline",
+        "Papers not in the team's eval set",
+        "The team still finds and downloads its own eval-set data"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "18 students in teams of 2-4 gives roughly 5-9 teams; 2 defence sessions x 80 min gives about 18-32 min per team, which is workable. The heavier load is the held-out marking: 2 hand-recomputed specifications x 3 papers per team in Jamovi between 12-15 and 12-17 (up to ~54 recomputations with 1 TA). Teacher-prepared input folders shared by all teams keep this manageable.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 2.7,
+        "why": "ризик 0.0, виграш 2.7"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0; частково вже є в тексті — показати де"
+      },
+      {
+        "request": "R3",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.5,
+        "why": "ризик 0.0, виграш 1.5"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: tell an unverifiable reproduction apart from a failed one. In her trial the response categories were in a supplement nobody could download; she would record that as \"insufficient documentation\", not as \"the numbers disagree\". She wants one example of each outcome and a list of the evidence to save. She also offers to prepare the held-out inputs herself: two complete folders and one deliberately incomplete one.\n\nChange:\n1. In 'The outcome and its test', name three outcomes for check 1: (a) reproduced within tolerance, (b) real discrepancy confirmed by the teacher's re-run, (c) insufficient documentation, meaning the headline test cannot be run as described because something it needs is missing (e.g. response categories defined only in an inaccessible supplement). Give one short example of each.\n2. For each outcome, say what evidence the team saves in the results folder. For (a) and (b): published vs reproduced numbers side by side, plus the run log. For (c): the engine's gap report naming the missing item, the codebook or method lines that refer to it, and where the team looked for it. State that a well-evidenced (b) or (c) earns full credit, the same as (a).\n3. For numerical discrepancies, do not add a new threshold. Point to the existing check 1 paragraph (0.02 on the effect size, rounding on the test statistic, the teacher's independent re-run).\n4. Held-out check: the instructor gives each team three input folders on 2026-12-15, two complete and one deliberately incomplete. For the incomplete folder the correct result is (c) with its evidence. Reword the pass mark to match: check 1 holds when the engine returns the correct outcome with the evidence listed above.\n\nConstraints: held-out folders are still handed over only after the 2026-12-13 deadline and are not in any team's eval set. Keep the rail 'No invented data to fill gaps when a variable is missing; the engine reports the gap instead.' Do not change the tolerance.\n\nKeep: the team's own set of defensible specifications and curve summary, defended live; the clean-clone re-run with a fixed seed; the teacher's hand recomputation of two specifications; the team finding and downloading its own eval-set data; the logs, rails and rubric."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher returned A02 'for editing' with three concrete, compatible asks: name 'insufficient documentation' as an outcome distinct from 'the numbers disagree' and give an example and evidence list for each; point to the existing tolerance instead of adding a threshold; and use her 'two complete input folders and one deliberately incomplete one' for the held-out run. The discrepancy case is already covered by check 1 ('within 0.02 ... or ... the teacher's independent re-run ... confirming a real discrepancy'). The other two asks keep the inputs unseen and post-deadline, and they let an honest negative result earn full credit, so all three were accepted."
+}

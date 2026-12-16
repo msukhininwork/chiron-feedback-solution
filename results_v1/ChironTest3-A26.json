@@ -1,0 +1,42 @@
+{
+  "id": "ChironTest3-A26",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Беру A26 як є.",
+      "Це той приклад, на якому хочу показати групі, що дві часові ділянки одного ряду можуть розповідати різні історії."
+    ]
+  },
+  "teacher_stance": "approve",
+  "stance_quote": "Беру A26 як є.",
+  "requests": [],
+  "feasibility_notes": "",
+  "decision": {
+    "decision": "close_approved",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "per_request": [],
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "A26 (Has the gender revolution stalled?) закрито як затверджене без змін («Беру A26 як є.»). Викладачка хоче використати його, щоб показати групі, що «дві часові ділянки одного ряду можуть розповідати різні історії». Це збігається з вибором вікна в week-one memo та зміною вікна наживо на захисті. Правок не потрібно."
+  },
+  "teacher_note": null,
+  "rationale": "Відгук «Беру A26 як є.» — пряме затвердження без запитів, тому рішення close_approved. Друге речення пояснює, як викладачка використає завдання, і не просить правок: потрібну механіку (вікно років, обране студентом, і зміна вікна на захисті) бриф уже містить."
+}

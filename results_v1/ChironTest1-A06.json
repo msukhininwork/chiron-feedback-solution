@@ -1,0 +1,42 @@
+{
+  "id": "ChironTest1-A06",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A06 — approve.",
+      "Місце на захисті під цей проєкт залишила."
+    ]
+  },
+  "teacher_stance": "approve",
+  "stance_quote": "A06 — approve. Місце на захисті під цей проєкт залишила.",
+  "requests": [],
+  "feasibility_notes": "Викладачка підтверджує, що місце на захисті зарезервовано («Місце на захисті під цей проєкт залишила»); захист за брифом — Practice 8, course week 6.",
+  "decision": {
+    "decision": "close_approved",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "per_request": [],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "A06 (Forecast who can drive an imagined-movement BCI) закрито як схвалене: «A06 — approve». Правок немає, бриф іде в роботу без змін. Викладачка вже зарезервувала місце на захисті під цей проєкт (за брифом — Practice 8, course week 6)."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher's message is an unconditional approval ('A06 — approve.') with no requests, and she has already planned for it ('Місце на захисті під цей проєкт залишила'). With nothing to evaluate, the case is closed as approved and logged."
+}

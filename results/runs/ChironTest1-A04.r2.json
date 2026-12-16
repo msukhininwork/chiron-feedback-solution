@@ -1,0 +1,145 @@
+{
+  "id": "ChironTest1-A04",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Ми поговорили з групою. Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень. На парі обговоримо, чи переконує аргумент авторів. Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист. Можна повернути мені завдання в такій редакції?",
+      "Щоб не було плутанини: читати код зі статті можна. Здавати свій код або якийсь результат на іншій моделі я не планувала."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Можна повернути мені завдання в такій редакції?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень. На парі обговоримо, чи переконує аргумент авторів.",
+      "summary": "Замінити власний тест гіпотези на читання однієї статті з однією заданою моделлю для всієї групи й обговорення на парі, чи переконує аргумент авторів.",
+      "type": "replace_task",
+      "clarity": 0.9,
+      "structural": true,
+      "depends_on": [
+        "R2"
+      ],
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -2,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -1,
+        "diverse_solutions": -2
+      },
+      "proposal_evidence": [
+        "Each student frames this question for a reader who meets the claim that AI thinks like us: which similarity to test",
+        "The claim, the features, the rivals and the success criteria are the student's, written in protocol.md and config before the first checkpoint",
+        "Declare a list of at least three sizes before the first checkpoint"
+      ],
+      "preserve": [
+        "власний вибір студента: ознака, суперницькі пояснення в baseline, критерії успіху (protocol.md)",
+        "різні моделі й ознаки в групі при спільній метриці класу"
+      ],
+      "acceptable_alternative": "Стаття може стати спільною відправною точкою: студенти читають її разом із кодом авторів і формулюють, яке пояснення конкуренти автори не перевірили; далі кожен обирає свою ознаку чи суперника для baseline, а не просто оцінює аргумент у дискусії."
+    },
+    {
+      "id": "R2",
+      "quote": "Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист.",
+      "summary": "Прибрати власні запуски студентів: без здачі свого коду й без результатів на іншій моделі; дозволено лише читати код зі статті.",
+      "type": "scope",
+      "clarity": 0.95,
+      "structural": true,
+      "depends_on": [
+        "R1"
+      ],
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -2,
+        "diverse_solutions": -1
+      },
+      "proposal_evidence": [
+        "At the deadline the teacher releases four pairs the student never ran, one with a model not on the student's list; the frozen system returns outputs within 24 hours and the teacher re-runs them from a clean Colab.",
+        "the student runs it, explains the scalp map and what the reader should conclude",
+        "Raw AI session exports ... one file per session as it happens"
+      ],
+      "preserve": [
+        "held-out пари, які викладач обирає після дедлайну, і повторний запуск із чистого Colab",
+        "перевірки без витоку: future-word test і суцільні часові фолди",
+        "лог роботи з ШІ, прив'язаний до комітів"
+      ],
+      "acceptable_alternative": "Зменшити обсяг, а не прибрати запуск: одна модель (код зі статті як основа), одна ознака, один суб'єкт Alice EEG; після дедлайну викладач називає одну нову пару (інший суб'єкт або інша мала модель), студент повертає JSON за 24 год; захист перенести за межі тижня з іншим захистом або замінити письмовою відповіддю на нову пару."
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "У пропозиції хвилини на захист не вказано, а за профілем є 2 пари по 80 хв на 24 студентів (~6.7 хв). Викладачка прямо називає конфлікт: «на цьому тижні ще інший захист». Чотири held-out пари з повторним запуском на CPU за дві доби — значне навантаження на викладача й одного асистента.",
+  "decision": {
+    "version": 2,
+    "decision": "reject_change",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 9.2,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: open_question, held_out",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 8.3,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: held_out",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160.0,
+      "minutes_per_student_available": 6.7,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякую, що обговорили завдання з групою. У запропонованій редакції (одна модель, одна стаття, обговорення на парі, без власних запусків) студенти лише оцінюють чужий аргумент. Вони не обирають, яку подібність і проти яких суперницьких пояснень перевіряти, і ніщо не перевіряється на нових даних. Зникають і пари, які ви обираєте після дедлайну, і повторний запуск. Тоді це вже не тест гіпотези, а семінар зі статті, і замість частини оцінки за Practice 8 його ставити не варто.\n\nЩо можна зробити, щоб зняти навантаження цього тижня:\n1) Узяти статтю й код авторів за основу. Кожен студент запускає одну модель на одному суб'єкті Alice EEG з однією ознакою, яку обрав сам, і з baseline. Після дедлайну ви називаєте одну нову пару (інший суб'єкт або іншу малу модель), і студент повертає JSON за 24 години. Обговорення статті на парі можна залишити.\n2) Перенести захист за межі тижня з іншим захистом або замінити його письмовою відповіддю на цю нову пару.\nЯкщо цього разу завдання недоречне взагалі, можна просто від нього відмовитися."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить повернути завдання «в такій редакції»: «одну модель і одну статтю», «чи переконує аргумент авторів», а власні запуски «зняла б взагалі». У доповненні вона уточнює: «Здавати свій код або якийсь результат на іншій моделі я не планувала». Ці дві зміни подано як одну редакцію. Вони прибирають pre-registered вибір студента та чотири held-out пари з повторним запуском («the teacher releases four pairs the student never ran»), тобто спрацьовує вето за held_out і open_question, і обидва запити відхилено. Причина навантаження («на цьому тижні ще інший захист») слушна, тому у відповіді запропоновано зменшений обсяг і перенесення захисту, а не відмову без альтернативи."
+}

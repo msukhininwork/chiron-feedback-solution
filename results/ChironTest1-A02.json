@@ -1,0 +1,64 @@
+{
+  "id": "ChironTest1-A02",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента. До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина». Це трохи змінило мою думку про перші три пропозиції."
+    ],
+    "item": [
+      "A02. Пас цього разу. Якщо коротко — в мене нема людини, яка зможе подивитися на сумнівні компоненти і сказати, чи це справді артефакт. Готовий графік виглядає переконливо навіть тоді, коли зі знятими компонентами щось пішло не так. Переставляти дедлайн чи підбирати нам інший файл сенсу немає."
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "A02. Пас цього разу.",
+  "requests": [],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Decline reason is staffing/expertise: no person available to judge whether removed ICA components are really artifacts. Not about dates or data, per 'Переставляти дедлайн чи підбирати нам інший файл сенсу немає'.",
+  "decision": {
+    "version": 2,
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160,
+      "minutes_per_student_available": 6.7,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 24 students (~6.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "close_declined"
+      ],
+      "majority": "close_declined",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "A02 (Brain share auditor) закрито: викладачка відмовилася на цей запуск («Пас цього разу»). Причина в кадрах, а не в даті чи даних: немає людини, яка могла б подивитися на сумнівні компоненти й сказати, чи це справді артефакт. Готовий графік переконує навіть тоді, коли зі знятими компонентами щось пішло не так. Інший дедлайн чи інший файл вона прямо відкинула. Бриф варто зберегти на майбутнє з позначкою: повертатися до нього лише тоді, коли в курсі з'явиться асистент або експерт, який розпізнає артефакти ЕЕГ, або коли перевірку компонентів можна буде повністю звести до кодового порівняння з чистим оригіналом. Цей лист не просить переробити A02 і не просить нової пропозиції."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher declines outright ('Пас цього разу'), which is her right, so nothing is evaluated or sent to Chiron. Her reason ('нема людини, яка зможе подивитися на сумнівні компоненти') is about who can judge the artifacts, and she rules out the usual fixes ('Переставляти дедлайн чи підбирати нам інший файл сенсу немає'). That is why the log keeps the brief only for a run where artifact expertise is available."
+}

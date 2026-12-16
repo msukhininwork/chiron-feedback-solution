@@ -1,0 +1,117 @@
+{
+  "id": "ChironTest2-A09",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "На полях біля «binding constraints»",
+      "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.",
+      "Лігу для своєї роботи хай вибирають самі, будь ласка."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу.",
+      "summary": "Підготувати для заняття один розібраний приклад: дві таблиці прогнозів на той самий тур — базова і з трохи послабленим активним обмеженням, щоб обговорити, чому змінились шанси в конкретному матчі.",
+      "type": "worked_example",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "at least one constraint must bind at the solution, so its multiplier is a price the student explains to a fan",
+        "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage); the student predicts the direction of the multiplier and the strengths before running",
+        "one paragraph in plain language on what the binding constraint costs"
+      ],
+      "preserve": [
+        "The student designs the constrained problem and chooses which constraint binds; the class example must not become the template",
+        "Held-out leagues named by the teacher after the deadline and outside the student's eval set; sealed rounds committed before kick-off",
+        "Live change at the defence (tighten or loosen the binding bound)"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+      "summary": "Студенти самі обирають лігу(и) для власної роботи; приклад для заняття не повинен їх прив’язувати до однієї ліги.",
+      "type": "scope",
+      "clarity": 0.8,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Three leagues not in the student's eval set, each with one sealed round and three completed rounds."
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "Eval set: Five past league-weeks from two leagues, each forecast only from data before that week by a tested filter, built before the first model",
+        "How many: Three leagues not in the student's eval set, each with one sealed round and three completed rounds."
+      ],
+      "preserve": [
+        "Held-out leagues still chosen by the teacher after the deadline from leagues outside each student's own eval set",
+        "UPL stays an optional extension, never a held-out league"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Обов'язковий захист для 40 студентів у wrap-up сесії тижня 12; у профілі 2 сесії по 80 хв (~4 хв на студента) — ризик часу. Запечатані прогнози залежать від календаря ліг у тижні 12 (fallback уже описаний).",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.2,
+        "why": "ризик 0.0, виграш 1.2"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.8,
+        "why": "ризик 0.0, виграш 1.8; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: (R1) for the practice session, one worked example with two forecast tables for the same round: one as is, one with the active (binding) constraint slightly loosened, so she can point at a specific match and ask why its win probability changed; last time students explained the multipliers but could not go further. (R2) students choose the league for their own work themselves.\nChange: (1) Add a class worked example: one league-week, the base fit and a re-fit with the binding bound loosened by a small stated amount, shown as two side-by-side forecast tables with the change in each outcome probability, the multiplier, and the first-order prediction (multiplier times the change in the bound) against the actual change in the objective. Mark one match with the largest probability shift. (2) State explicitly in the brief that each student picks their own eval leagues (two leagues, five past league-weeks); this is already implied by 'Three leagues not in the student's eval set', so make it visible in the eval set section. (3) Optionally add the same two-table comparison to the student's outputs, so the defence question 'why did this match's odds change?' can be asked on the student's own model.\nConstraints: The worked example must use a constraint form and a league that are clearly illustrative, so it does not become the template; label it 'example, not a model to copy'. It must not use any league the teacher might hold out, and must not reveal held-out leagues. Held-out leagues are still named by the teacher after the deadline from leagues outside each student's eval set; sealed forecasts are still committed before kick-off. UPL stays an optional extension, never held out.\nKeep: the student designs the constrained problem and decides which constraint binds; the KKT and reduced-Hessian certificate; the moved-result leakage test; the live change at the defence (tighten or loosen the binding bound, predict direction first)."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить «один приклад з двома табличками прогнозів на той самий тур», бо «про множники ... всі гарно розказали, а далі тиша»; це навчальний приклад, який не чіпає held-out ліги чи власний вибір моделі, тому прийнято. Прохання «Лігу для своєї роботи хай вибирають самі» вже випливає з тексту («Three leagues not in the student's eval set») і підсилює змістовний вибір, тож Хірону треба лише показати це явно; рушій дав revise з обома пунктами accept."
+}

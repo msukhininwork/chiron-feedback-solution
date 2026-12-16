@@ -1,0 +1,118 @@
+{
+  "id": "ChironTest5-A05",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Мій коментар до пункту про здачу: мені для лекції насправді потрібна одна якісна ілюстрація наближення функції. Я надішлю свою функцію всім.",
+      "Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду. Можна так спростити?"
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "мені для лекції насправді потрібна одна якісна ілюстрація наближення функції. Я надішлю свою функцію всім.",
+      "summary": "Додати одну спільну функцію від викладачки, яку всі студенти наближають, і здати якісний графік цього наближення у векторному форматі для лекції.",
+      "type": "format",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "Targets: piecewise smooth functions on a declared interval with at most three jumps given by elementary formulas",
+        "Outputs: A certificate folder per pair: coefficients, approximations, error table with fitted rate"
+      ],
+      "preserve": [
+        "the shared function is an extra target, not a replacement for the eval set or the held-out pairs",
+        "students still choose quadrature and the Gram-Schmidt family, so the plots of the shared function can be compared across approaches"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду.",
+      "summary": "Звести здачу до одного графіка для заздалегідь відомої функції: без репозиторію, без запуску на нових входах при оцінюванні.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "the teaching assistant runs the clean clone and the reference quadrature"
+      },
+      "deltas": {
+        "open_question": -2,
+        "reproducible": -2,
+        "held_out": -2,
+        "ai_work": -2,
+        "diverse_solutions": -1
+      },
+      "proposal_evidence": [
+        "After the deadline the teacher gives eight target-system pairs the student has not seen; a run passes when the error matches the teacher's reference within one percent",
+        "Eight held-out pairs chosen after the deadline with references the student never sees; the TA re-runs every number from a clean clone with independent quadrature",
+        "The student chooses the quadrature and the Gram-Schmidt family and defends one pair live",
+        "AI log: Every AI session exported as one text file as it happens into an ai-log folder named by date"
+      ],
+      "preserve": [
+        "held-out pairs chosen after the deadline and re-run by the TA from a clean clone",
+        "completeness verdict with a certificate, Bessel check",
+        "student's own choices of quadrature and Gram-Schmidt family",
+        "AI log and verification table"
+      ],
+      "acceptable_alternative": "Викладачка не відкриває репозиторіїв: 8 прихованих пар після дедлайну механічно запускає асистент із чистого клону (це вже так у пропозиції), а викладачка отримує лише таблицю «скільки з 8 пройшло» і векторний графік її функції. Якщо часу на усний захист немає, його можна прибрати, але не прибирати запуск на нових парах."
+    }
+  ],
+  "feasibility_notes": "Профіль: 28 студентів, 1 асистент, 1 захист на 80 хв. Усний захист по 10 хв (~280 хв) у пару не влазить, тож бажання викладачки не перевіряти вручну зрозуміле; механічний прогін 8 пар асистентом із чистого клону — основне навантаження, але воно скриптоване.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": true,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.8,
+        "why": "ризик 0.0, виграш 0.8"
+      },
+      {
+        "request": "R2",
+        "verdict": "reject",
+        "risk": 9.2,
+        "gain": 0.0,
+        "why": "вето: held_out, open_question"
+      }
+    ],
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: she needs one high-quality illustration of function approximation for her lecture and will send all students one function of her own.\nChange: (1) Add the teacher's shared function as one extra fixed target for everyone, in addition to the student's eval set; it does not count toward the eval set or the held-out pairs. (2) Add to The hand-in and Outputs: a plot of the N-term approximation of the teacher's function in a vector format (SVG or PDF), with the N values, the system and the error shown in the caption, generated by a script in the repository. (3) Make the teacher's grading view minimal: the TA's clean-clone run produces a one-page summary (held-out pairs passed out of 8 plus the vector plot), so the teacher does not have to open repositories or change inputs herself.\nConstraints: do not reduce the hand-in to the plot alone; the held-out pairs stay chosen after the deadline and are run by the TA from a clean clone; the shared function is known in advance, so it must not be used as a held-out pair.\nKeep: the eight held-out pairs and the 6-of-8 mechanical pass mark, the completeness verdict with certificates, the Bessel and orthonormality checks, the student's choice of quadrature and Gram-Schmidt family, the weather-year target, AI log, verification table and rubric."
+  },
+  "teacher_note": "Дякуємо! Графік вашої функції у векторному форматі додаємо до здачі для всіх. А от залишити у здачі тільки його не вийде: функцію студенти знатимуть наперед, тож графік не покаже, чи працює їхній наближувач на нових даних, і завдання стане звичайним малюнком. Репозиторії вам відкривати не доведеться: 8 нових пар після дедлайну механічно проганяє асистент із чистого клону, а вам дістається лише підсумок «скільки з 8 пройшло» і графік. Якщо на усний захист бракує часу, його можна прибрати, а запуск на нових парах варто лишити.",
+  "rationale": "У відгуку дві частини: потреба в «одній якісній ілюстрації наближення функції» для лекції — це додатковий вихід, який нічому не шкодить, тож його передаємо Хірону. Друга частина, «залишимо у здачі тільки графік» і «Репозиторії відкривати й змінювати вхід при оцінюванні не буду», прибирає нові пари після дедлайну, відтворюваність, власний вибір студента й лог роботи з ШІ, тож її відхилено. Натомість пропонуємо, щоб прогін із чистого клону робив асистент, як і передбачено в пропозиції."
+}

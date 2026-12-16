@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Хірон · Відгуки викладачів</title>
+<style>
+  :root { --primary:#0f6cbf; --border:#dee2e6; --muted:#6a737b; --bg:#fff; --soft:#f8f9fa; --text:#1d2125; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; color:var(--text); background:var(--bg); }
+  a { color:var(--primary); text-decoration:none; } a:hover { text-decoration:underline; }
+  header { height:60px; border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 20px; gap:28px; position:sticky; top:0; background:#fff; z-index:2; }
+  header .brand { font-weight:700; font-size:17px; }
+  header nav a { color:var(--text); padding:19px 0; border-bottom:3px solid transparent; }
+  header nav a.active { border-bottom-color:var(--primary); }
+  .wrap { display:flex; min-height:calc(100vh - 60px); }
+  aside { width:285px; border-right:1px solid var(--border); padding:16px 0; flex-shrink:0; overflow:auto; max-height:calc(100vh - 60px); position:sticky; top:60px; }
+  aside h6 { margin:14px 20px 4px; font-size:13px; font-weight:600; color:var(--muted); }
+  aside a { display:flex; align-items:center; gap:8px; padding:5px 20px 5px 28px; color:var(--text); font-size:14px; }
+  aside a.active { background:#f5f9fc; color:var(--primary); border-left:3px solid var(--primary); padding-left:25px; }
+  .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; background:#ced4da; }
+  main { flex:1; padding:24px 40px 60px; max-width:1050px; }
+  .crumb { font-size:13px; color:var(--muted); margin-bottom:6px; }
+  h1 { font-size:26px; font-weight:400; margin:0 0 16px; }
+  h2 { font-size:18px; font-weight:600; margin:28px 0 10px; }
+  .card { border:1px solid var(--border); border-radius:6px; padding:16px 20px; margin-bottom:14px; }
+  .badge { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:4px; border:1px solid; }
+  .b-revise { color:#0f6cbf; border-color:#0f6cbf; } .b-reject_change { color:#ca3120; border-color:#ca3120; }
+  .b-clarify { color:#a35d00; border-color:#f0ad4e; } .b-close_approved { color:#357a32; border-color:#357a32; }
+  .b-close_declined { color:#6a737b; border-color:#adb5bd; }
+  .d-revise{background:#0f6cbf}.d-reject_change{background:#ca3120}.d-clarify{background:#f0ad4e}.d-close_approved{background:#357a32}.d-close_declined{background:#adb5bd}
+  .meta { color:var(--muted); font-size:13px; }
+  blockquote { margin:6px 0; padding:4px 12px; border-left:3px solid var(--border); color:#3a3f44; }
+  pre { white-space:pre-wrap; font:inherit; margin:0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { font-weight:600; background:var(--soft); }
+  .v-accept{color:#357a32;font-weight:600}.v-point{color:#0f6cbf;font-weight:600}.zone{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}.v-reject{color:#ca3120;font-weight:600}.v-clarify{color:#a35d00;font-weight:600}
+  .delta { font-variant-numeric:tabular-nums; }
+  .neg { color:#ca3120; } .pos { color:#357a32; }
+  details summary { cursor:pointer; color:var(--primary); }
+  .msg { background:var(--soft); border:1px solid var(--border); border-radius:6px; padding:14px 16px; }
+  .grid { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+  .stat { border:1px solid var(--border); border-radius:6px; padding:10px 12px; }
+  @media (max-width:900px){ .wrap{flex-direction:column} aside{width:100%;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--border)} main{padding:20px} .grid{grid-template-columns:repeat(2,1fr)} }
+  .stat b { font-size:22px; font-weight:400; display:block; }
+</style>
+</head>
+<body>
+<header><span class="brand">Хірон</span><nav><a href="portfolio.html">Портфоліо</a> <a href="course-ChironTest2.html">Лінія курсу</a> <a href="#" id="nav-all">Відгуки</a></nav></header>
+<div class="wrap"><aside id="index"></aside><main id="main"></main></div>
+<script>/*DATA*/</script>
+<script>
+const L = { revise:"На доопрацювання Хірону", reject_change:"Відмова у правці", clarify:"Уточнення", close_approved:"Погоджено", close_declined:"Викладач відмовився" };
+const P = { open_question:"Відкрите питання", reproducible:"Відтворюваність", held_out:"Перевірка на нових даних", ai_work:"Робота з ШІ", diverse_solutions:"Різні рішення" };
+const V = { accept:"прийняти", reject:"відхилити", clarify:"уточнити", point:"вже є в тексті" };
+const Z = { green:"#357a32", yellow:"#f0ad4e", red:"#ca3120" };
+const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const dec = c => c.result?.decision?.decision;
+const courses = [...new Set(CASES.map(c => c.id.split("-")[0]))];
+
+function renderIndex(active) {
+  document.getElementById("index").innerHTML = courses.map(co =>
+    `<h6>${co}</h6>` + CASES.filter(c => c.id.startsWith(co + "-")).map(c =>
+      `<a href="#${c.id}" class="${c.id===active?"active":""}"><span class="dot d-${dec(c)||""}"></span>${c.id.split("-")[1]} · ${esc(c.title).slice(0,32)}</a>`).join("")
+  ).join("");
+}
+
+function renderAll() {
+  renderIndex(null);
+  const counts = Object.keys(L).map(k => [k, CASES.filter(c => dec(c)===k).length]);
+  document.getElementById("main").innerHTML = `
+    <div class="crumb">Хірон / Відгуки</div><h1>Обробка відгуків викладачів · ${CASES.length} кейсів</h1>
+    <div class="grid">${counts.map(([k,n]) => `<div class="stat"><b>${n}</b><span class="badge b-${k}">${L[k]}</span></div>`).join("")}</div>
+    <h2>Усі кейси</h2>
+    <table><tr><th>ID</th><th>Завдання</th><th>Рішення</th><th>Запити</th></tr>
+    ${CASES.map(c => `<tr><td><a href="#${c.id}">${c.id}</a></td><td>${esc(c.title)}</td>
+      <td>${dec(c) ? `<span class="badge b-${dec(c)}">${L[dec(c)]}</span>` : '<span class="meta">немає результату</span>'}</td>
+      <td class="meta">${(c.result?.decision?.per_request||[]).map(p => `<span class="v-${p.verdict}">${V[p.verdict]}</span>`).join(" · ")}</td></tr>`).join("")}
+    </table>`;
+}
+
+function renderCase(id) {
+  const c = CASES.find(x => x.id === id); if (!c) return renderAll();
+  renderIndex(id);
+  const r = c.result, d = r?.decision;
+  if (!r) { document.getElementById("main").innerHTML = `<h1>${id}</h1><p class="meta">Результату ще немає.</p>`; return; }
+  const reqs = r.requests || [];
+  const per = Object.fromEntries((d?.per_request||[]).map(p => [p.request, p]));
+  document.getElementById("main").innerHTML = `
+    <div class="crumb"><a href="#">Хірон</a> / ${c.id.split("-")[0]} / ${c.id.split("-")[1]}</div>
+    <h1>${esc(c.title)}</h1>
+    <p><span class="badge b-${d.decision}">${L[d.decision]}</span> &nbsp;<span class="meta">адресат: ${d.addressee} · позиція викладача: ${esc(r.teacher_stance)}
+      ${d.votes && d.votes.runs.length>1 ? ` · голосування ${d.votes.runs.length} прогонів: впевненість ${Math.round(d.votes.confidence*100)}%` : ""}</span></p>
+    ${d.feasibility && d.feasibility.status!=="n/a" ? `<div class="card"><span class="zone" style="background:${Z[d.feasibility.status]}"></span><b>Захист за профілем викладача:</b>
+      ${d.feasibility.needed_min ? `потрібно ~${d.feasibility.needed_min} хв, є ${d.feasibility.available_min} хв` : `є ${d.feasibility.available_min} хв, тобто ~${d.feasibility.minutes_per_student_available} хв на студента`}
+      ${d.constraints_for_chiron.length ? `<div class="meta">Передано Хірону як обмеження.</div>` : ""}</div>` : ""}
+
+    <h2>Повідомлення ${d.addressee==="chiron"?"для Хірона":d.addressee==="teacher"?"викладачу":"в журнал"}</h2>
+    <div class="msg"><pre>${esc(r.message?.text)}</pre></div>
+    ${r.teacher_note ? `<h2>Нотатка викладачу</h2><div class="msg"><pre>${esc(r.teacher_note)}</pre></div>` : ""}
+
+    <h2>Чому так</h2><div class="card">${esc(r.rationale)}</div>
+
+    <h2>Відгук викладача</h2>
+    <div class="card">
+      ${(r.feedback_segment?.general||[]).length ? `<div class="meta">Загальні зауваження</div>${r.feedback_segment.general.map(q=>`<blockquote>${esc(q)}</blockquote>`).join("")}` : ""}
+      <div class="meta">Про це завдання</div>${(r.feedback_segment?.item||[]).map(q=>`<blockquote>${esc(q)}</blockquote>`).join("")}
+      <details><summary>Повний текст (${esc(c.feedback_file)})</summary><pre class="meta">${esc(c.feedback_text)}</pre></details>
+    </div>
+
+    <h2>Запити та метрики</h2>
+    ${reqs.length ? `<table><tr><th>Запит</th><th>Вплив на принципи (−2…+2)</th><th>Ясність</th><th>Вердикт</th></tr>
+      ${reqs.map(q => { const p = per[q.id]||{}; return `<tr>
+        <td><b>${q.id}</b> ${esc(q.summary)}<blockquote>${esc(q.quote)}</blockquote>
+          ${q.already_in_proposal?.found ? `<div class="meta">Вже є в завданні: «${esc(q.already_in_proposal.quote)}»</div>`:""}
+          ${q.acceptable_alternative ? `<div class="meta">Альтернатива: ${esc(q.acceptable_alternative)}</div>`:""}</td>
+        <td class="delta">${Object.entries(q.deltas||{}).map(([k,v]) => `<div>${P[k]||k}: <span class="${v<0?"neg":v>0?"pos":""}">${v>0?"+":""}${v}</span></div>`).join("")}</td>
+        <td>${q.clarity}</td>
+        <td><span class="zone" style="background:${Z[p.zone]||"#ced4da"}"></span><span class="v-${p.verdict}">${V[p.verdict]||""}</span><div class="meta">${esc(p.why)}</div></td></tr>`}).join("")}</table>`
+      : `<p class="meta">Конкретних запитів немає.</p>`}
+
+    <details style="margin-top:16px"><summary>Ваги профілю й пороги</summary>
+      <pre class="meta">${esc(JSON.stringify({weights:d.weights, thresholds:d.thresholds}, null, 2))}</pre></details>`;
+  window.scrollTo(0,0);
+}
+
+function route() { const id = location.hash.slice(1); id ? renderCase(id) : renderAll(); }
+window.addEventListener("hashchange", route); route();
+</script>
+</body>
+</html>

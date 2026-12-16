@@ -1,0 +1,83 @@
+{
+  "id": "ChironTest2-A11",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "> Чи можете дати регіон і місяць для незалежної перевірки?",
+      "Місяць підберу. З регіоном зачекайте до завтра, там у мене з квітня до липня дірка в продажах. Ще з’ясовую, що сталося.",
+      "Бачу пункт про пропуски. А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+      "summary": "Додати у звіт для читача явне розрізнення місяців із фактичним нульовим продажем і місяців, за які дані не опубліковані (пропуск/засекречено), щоб викладачка бачила це без читання коду.",
+      "type": "format",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "document missing or suppressed cells (several regions since 2022)"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Download the monthly files for the chosen years, stack them into one panel of region by fuel by month, and document missing or suppressed cells (several regions since 2022).",
+        "panel_builder: Downloads and parses the Derzhstat sales and price files, aligns them by region and month, flags suppressed cells, applies the student's deflation choice and writes a tidy panel.",
+        "Outputs: A one-page report for a general reader ... the six-month back-cast table with both baselines, and the KKT certificate in machine-readable form.",
+        "Scope: Any region and fuel pair with at least 36 months of both sales and prices in the Derzhstat files"
+      ],
+      "preserve": [
+        "Held-out region-fuel pairs and cut-off month chosen by the teacher after the deadline; post-cut-off months held out by code",
+        "Student's own constraint set, controls and solution method",
+        "Back-cast against unconstrained fit and seasonal naive, reported honestly"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Викладачка ще обирає регіон для незалежної перевірки (дірка в продажах з квітня по липень) — це її дія, не запит на зміну; held-out лишається за нею. Нулі в продажах роблять MAPE невизначеним для таких місяців — правило треба прописати. Захист 10 хв × 40 студентів ≈ 400 хв проти 160 хв у профілі.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 2.7,
+        "why": "ризик 0.0, виграш 2.7; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: in the report itself she wants to tell months with genuinely zero sales from months with nothing published (missing or suppressed), without opening each student's code. She also answered the held-out question: she will pick the month; the region comes later, because one candidate region has a sales gap from April to July that she is still investigating.\nChange: (1) The brief already says the panel_builder 'flags suppressed cells' and students 'document missing or suppressed cells'; carry that flag into the one-page report. Add a required availability table to the report for every region-fuel pair run: one row per month with a status code (reported value, reported zero, not published/suppressed, excluded by the student with a reason), and mark these statuses in the back-cast table too. (2) Require the code to keep 'not published' as missing, never as zero, and add this to the leakage/data test in the eval set. (3) State in the brief how the back-cast error treats such months: months that are not published are skipped and counted; months with a reported zero are reported separately because MAPE is undefined there.\nConstraints: Do not name a held-out region or month in the brief; the teacher chooses them after the deadline (region still pending). Do not fill gaps with interpolated or synthetic values unless the file name and README say so, as the rails already require.\nKeep: the student's constraint set, controls and method; the KKT certificate with the four residuals; the six-month back-cast against the unconstrained fit and the seasonal naive; the held-out run on 3 to 6 new pairs with a new cut-off from a clean clone."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка «бачить пункт про пропуски», але питає, чи зможе «у звіті ... відрізнити, де справді продали нуль, а де ... нічого не опублікували», не лізучи «в код кожного». Позначення пропусків у пропозиції є лише на рівні панелі (panel_builder «flags suppressed cells»), тож правка переносить його у звіт і посилює перевірку на held-out парах; рішення revise, а регіон для перевірки викладачка надішле окремо."
+}

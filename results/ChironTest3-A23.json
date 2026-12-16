@@ -1,0 +1,62 @@
+{
+  "id": "ChironTest3-A23",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Не беремо. До теми мобільності повернуся з іншим набором студентів."
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "Не беремо.",
+  "requests": [],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Не оцінюється: завдання відхилене. Тривалість захисту на студента в пропозиції не вказана.",
+  "decision": {
+    "version": 2,
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.7,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 30 students (~2.7 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "close_declined"
+      ],
+      "majority": "close_declined",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "ChironTest3-A23 (Social mobility by cohort) закрито: викладачка відхилила («Не беремо.»). Бриф зберегти на майбутнє — вона планує повернутися до теми з іншою групою: «До теми мобільності повернуся з іншим набором студентів.»"
+  },
+  "teacher_note": null,
+  "rationale": "Відгук — однозначна відмова без прохань: «Не беремо.» Рішення викладача не оцінюємо; додаткова фраза «повернуся з іншим набором студентів» вказує, що бриф варто зберегти для наступного потоку."
+}

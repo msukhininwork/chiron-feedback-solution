@@ -1,0 +1,111 @@
+{
+  "id": "ChironTest2-A11",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "> Чи можете дати регіон і місяць для незалежної перевірки?",
+      "Місяць підберу. З регіоном зачекайте до завтра, там у мене з квітня до липня дірка в продажах. Ще з’ясовую, що сталося.",
+      "Бачу пункт про пропуски. А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+      "summary": "Each student's report must show, for every region, fuel and month used, whether the value is a true published zero or a month with no published or suppressed data, so the teacher can see this without reading the code.",
+      "type": "format",
+      "clarity": 0.85,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "stack them into one panel of region by fuel by month, and document missing or suppressed cells (several regions since 2022)"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "panel_builder: Downloads and parses the Derzhstat sales and price files, aligns them by region and month, flags suppressed cells, applies the student's deflation choice and writes a tidy panel.",
+        "Panel built for the eval set of 4 to 6 region and fuel pairs with the availability table",
+        "Outputs: A one-page report for a general reader (a motorist, a filling-station operator or a regional budget planner): the estimated response of sales to price with its sign and size, which constraints bind and what that means, the six-month back-cast table with both baselines, and the KKT certificate in machine-readable form."
+      ],
+      "preserve": [
+        "held-out region and fuel pairs and cut-off month chosen by the teacher after the deadline, run from a clean clone",
+        "the leakage test that keeps months after the cut-off out of the fit",
+        "the student's own constraint set and its defence",
+        "the KKT certificate with the four residuals"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": 10,
+    "defense_individual": true
+  },
+  "feasibility_notes": "This is not a request: the teacher answers Chiron's question about held-out pairs ('Місяць підберу. З регіоном зачекайте до завтра'). The held-out region is still pending because one region has a sales gap from April to July, and she is checking why. That gap confirms the data-availability risk, and it means scope needs at least 36 months plus six months after the cut-off. The defence is 10 min per student individually, and 40 students do not fit into 2 x 80 min.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 2.7,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 2.7; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "needed_min": 400,
+      "available_min": 160,
+      "ratio": 2.5,
+      "constraint": "Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: She has seen the clause on missing cells, but she wants to see in each student's report, without opening anyone's code, where sales were truly zero and where nothing was published for that month. If that needs a code dive, she wants it added to the report now. (For context: she will pick the held-out month herself. She is holding back the held-out region until tomorrow because one region has a gap in sales from April to July that she is still checking.)\n\nChange: Make panel_builder give every region x fuel x month cell a status, for example 'published value', 'published zero', 'not published / suppressed' or 'file missing', with the source file URL. Add a data-status table to the one-page report for every pair it covers. It should show the fitting window and the six back-cast months, and the status counts should be visible at a glance. Months marked as not published must never be scored as zero sales in the back-cast. State the rule (skip or flag), and report the number of scored months next to each MAPE. Add one eval pair or one test with a known suppressed month, so the system can show it tells the statuses apart. Make the status table part of the held-out run output, so the teacher reads it before the errors.\n\nConstraints: Individual defence needs ~400 min (40 students x 10 min) but the teacher has 160 min; the defence format must fit the available time without dropping the new-input check.\n\nKeep: held-out region and fuel pairs and the cut-off month chosen by the teacher after the deadline and run from a clean clone; the leakage test on months after the cut-off; the student's own constraint set and its defence; the KKT certificate with the four residuals; both baselines in the back-cast."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher's question, 'у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували', together with 'давайте одразу додамо це у звіт', is a clear request. The proposal only says students 'document missing or suppressed cells' and that panel_builder 'flags suppressed cells', and nothing about this reaches the report, so coverage is partial. The change makes the held-out runs easier to read and does not weaken any check, so it is accepted. The engine also adds a defence-time constraint, because 40 x 10 min does not fit in 160 min. Her note on the held-out region ('зачекайте до завтра') is a status update, not a request for a change."
+}

@@ -1,0 +1,175 @@
+{
+  "id": "ChironTest2-L6-F1",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "На цій парі хочу менше теорії Ньютона і більше задач, де студенти самі обирають крок.",
+      "Але щоб до A07 вони вже вміли запускати градієнтний спуск."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "На цій парі хочу менше теорії Ньютона і більше задач, де студенти самі обирають крок.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "хочу менше теорії Ньютона",
+      "summary": "Скоротити теоретичну частину про метод Ньютона на цій парі.",
+      "type": "scope",
+      "clarity": 0.8,
+      "structural": false,
+      "depends_on": [],
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "LO3: Застосовувати методи безумовної оптимізації (1D-пошук, градієнт, Ньютон) і порівнювати їх",
+        "\"lecture_min\": 80"
+      ],
+      "preserve": [
+        "LO3 вимагає порівнювати методи: Ньютон має лишитися хоча б як точка порівняння з градієнтним спуском (без детальної теорії)"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "більше задач, де студенти самі обирають крок",
+      "summary": "Додати практичні задачі, у яких студент сам обирає крок (step size) методу і обґрунтовує вибір.",
+      "type": "scope",
+      "clarity": 0.85,
+      "structural": false,
+      "depends_on": [],
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "\"practice_min\": 80, \"active_min\": 80, \"icap\": \"C\""
+      ],
+      "preserve": [
+        "80 хв активної практики (ICAP: C)",
+        "LO3: порівняння методів"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R3",
+      "quote": "Але щоб до A07 вони вже вміли запускати градієнтний спуск.",
+      "summary": "Гарантувати, що після пари кожен студент уміє сам запустити градієнтний спуск (код), бо це передумова A07.",
+      "type": "other",
+      "clarity": 0.8,
+      "structural": false,
+      "depends_on": [],
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "Передумова для A07 і Homework II."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "**Why it is here (composer):** Передумова для A07 і Homework II.",
+        "LO3: Застосовувати методи безумовної оптимізації (1D-пошук, градієнт, Ньютон)"
+      ],
+      "preserve": [
+        "Зв'язок блоку з A07 і Homework II"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": false
+  },
+  "feasibility_notes": "Лекційно-практичний блок (тиждень 7, 4 год студента), захисту немає. Потрібне робоче середовище Python на парі, щоб кожен студент запустив градієнтний спуск сам.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 0.0",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.8,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 1.8",
+        "borderline": false
+      },
+      {
+        "request": "R3",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.2,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.2; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "n/a"
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "course-composer",
+    "lang": "en",
+    "text": "Teacher asks: less Newton theory in this session, more problems where students choose the step size themselves, and every student must be able to run gradient descent before A07.\n\nChange:\n- Cut the Newton's method theory to a short segment; free the time for practice.\n- Add practice problems where each student picks the step size (fixed, decaying or line search), runs it, and explains why the choice converges or fails on that function. Different choices across the group should be compared at the end.\n- Make running gradient descent hands-on: each student runs their own GD implementation in Python on a given function before leaving the session. State explicitly that this is the prerequisite for A07 and Homework II.\n\nConstraints:\n- Session stays 80 min lecture + 80 min practice, 4 student hours, week 7.\n\nKeep:\n- LO3 still requires comparing methods: keep Newton as a brief comparison point against gradient descent, not as theory.\n- The link to A07 and Homework II.\n- Fully active practice (ICAP: C)."
+  },
+  "teacher_note": null,
+  "rationale": "Викладач просить «менше теорії Ньютона і більше задач, де студенти самі обирають крок» і ставить умову «щоб до A07 вони вже вміли запускати градієнтний спуск». Усі три правки стосуються обсягу та формату пари і не прибирають жодного механізму: вибір кроку додає студентові власне рішення, а запуск GD посилює передумову для A07, яку пропозиція згадує лише загально («Передумова для A07 і Homework II»). Тому всі запити прийнято, а правку передано Хірону. Ньютона варто лишити як точку порівняння, бо цього вимагає LO3.",
+  "submitted_at": "16.12.2026, 23:55",
+  "block": "L7",
+  "block_title": "Градієнт, Ньютон, кроки (Lecture 7, Practice 9)",
+  "block_note": "Подано до блоку «Градієнт, Ньютон (Practice 9)», тоді L6; після перекомпонування курсу блок має id L7."
+}

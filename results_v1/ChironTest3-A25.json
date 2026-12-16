@@ -1,0 +1,114 @@
+{
+  "id": "ChironTest3-A25",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?",
+      "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.",
+      "Гляньте, будь ласка, щоб і в заголовку не було про вибір. До самого розрахунку питань немає."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Правка до підпису під графіком. ... До самого розрахунку питань немає.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.",
+      "summary": "Переписати підпис під графіком без мови «вибору»: для молодших когорт — прогнозна частка бездітних до 40 (напрям — як показує прогноз), для когорт, яким уже 40, — фактичні частки.",
+      "type": "wording",
+      "clarity": 0.95,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "first it turns the numbers into a half page for a general reader using the deinstitutionalization reading for the mechanism, using only numbers from the numbers file, confirmed by a diff check",
+        "then it attacks its own draft (postponement versus forgoing, migration, war and displacement, changes in HFD coverage, whether older cohorts are a fair guide)"
+      ],
+      "preserve": [
+        "розрахунок, проєкція з діапазоном і back-cast без змін («До самого розрахунку питань немає»)",
+        "diff check: у тексті лише числа з numbers file",
+        "критик із пунктом postponement versus forgoing"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір.",
+      "summary": "Прибрати формулювання про вибір і з заголовка сторінки/графіка.",
+      "type": "wording",
+      "clarity": 0.9,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "A half page explains the result for a general reader with the deinstitutionalization reading as the mechanism."
+      ],
+      "preserve": [
+        "назва питання і проєкту «Childless by forty» вже описує стан, а не вибір"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ризик 0.0, виграш 0.0"
+      }
+    ],
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: in the mock run a group captioned a chart 'this cohort more often chooses not to have children'; she would mark that down, because the data cannot show who chose what. She wants the chart caption and the title free of 'choice' language. She has no issues with the computation itself.\n\nChange: add a wording rule to the writer-and-critic agent and to the reader page spec: describe outcomes, not intentions. For cohorts not yet at 40, use a projection phrasing such as 'By the projection, the share of women who will have had no child by age 40 is higher in this cohort than in the previous one', with the direction taken from the numbers file, never assumed. For cohorts already at 40, state the observed shares. No 'choose', 'decide', 'prefer' or 'voluntary' in captions or titles. Add this to the critic's checklist (next to 'postponement versus forgoing') and to eval condition (3): the critic flags any intention claim and it is rewritten.\n\nConstraints: the deinstitutionalization reading stays as an interpretation the text may discuss, marked as interpretation, not as what the data show. Do not change data, projection, back-cast, tolerance or pass mark.\n\nKeep: HFD data and derived series only; student-chosen projection method and tolerance in the week-one memo; automatic back-cast of five completed cohorts; refusal on thin countries; held-out country after the 27.11 deadline from a clean clone; live assumption change at the 30.11 defence; diff check that the text uses only numbers from the numbers file."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить лише «правку до підпису під графіком» і заголовка, щоб не було мови про вибір («Звідки ми знаємо, хто що обирав?»), і прямо каже «До самого розрахунку питань немає». Це зміна формулювань, яка не зачіпає ні проєкцію, ні back-cast, ні перевірку на країні після дедлайну, тому обидва запити прийнято (revise). Пункт критика «postponement versus forgoing» уже є, тож правило вписано поруч із ним."
+}

@@ -1,0 +1,148 @@
+{
+  "id": "ChironTest2-A09",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "На полях біля «binding constraints»",
+      "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.",
+      "Лігу для своєї роботи хай вибирають самі, будь ласка."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу.",
+      "summary": "Додати для заняття один розібраний приклад: дві таблиці прогнозів на той самий тур — базова і з трохи послабленим активним обмеженням — щоб викладач міг вказати на конкретний матч і спитати, чому змінилися шанси на перемогу.",
+      "type": "worked_example",
+      "clarity": 0.85,
+      "structural": false,
+      "depends_on": [],
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage); the student predicts the direction of the multiplier and the strengths before running, then runs and shows the certificate again."
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "at least one constraint must bind at the solution, so its multiplier is a price the student explains to a fan",
+        "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage); the student predicts the direction of the multiplier and the strengths before running",
+        "one paragraph in plain language on what the binding constraint costs",
+        "Probabilities for the week come from the fitted strengths by a rule in the config."
+      ],
+      "preserve": [
+        "Приклад — навчальний матеріал для пари, а не готова відповідь: на лізі/турі, які не можуть потрапити до held-out (або на синтетичному сезоні), і з демонстраційним обмеженням, а не з моделлю студента",
+        "Held-out: три ліги, які викладач називає після дедлайну, запечатані прогнози до початку туру",
+        "Жива зміна обмеження на захисті з прогнозом напрямку до запуску",
+        "Студент сам проєктує обмежену задачу і обирає, яке обмеження має бути активним"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+      "summary": "Явно записати, що студенти самі обирають лігу (ліги) для власного eval-набору.",
+      "type": "scope",
+      "clarity": 0.75,
+      "structural": false,
+      "depends_on": [],
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "the teacher names three leagues from football-data.co.uk that are not in the student's eval set"
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "The eval set. Five past league-weeks from two leagues, each forecast only from data before that week by a tested filter",
+        "Download the current and one past season for the eval leagues",
+        "the teacher names three leagues from football-data.co.uk that are not in the student's eval set",
+        "Optional extension only: Ukrainian Premier League ... never a held-out league"
+      ],
+      "preserve": [
+        "Held-out ліги називає викладач після дедлайну, і вони не входять в eval-набір студента",
+        "Eval-набір: п'ять минулих league-weeks із двох ліг, зібраний до першої моделі",
+        "УПЛ лишається необов'язковим розширенням і ніколи не held-out"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Захист обов'язковий для кожного студента в одній wrap-up сесії 12-го тижня з живим запуском ліги й зміною обмеження; у профілі 2 пари по 80 хв на 40 студентів (~4 хв на студента), тривалість захисту в тексті не вказана. Запечатані тури залежать від календаря ліг (є fallback). Робочий приклад для пари потребує одного додаткового прогону, CPU не критичний.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.2,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.2; частково вже є в тексті",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.8,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.8; частково вже є в тексті",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "yellow",
+      "available_min": 160.0,
+      "minutes_per_student_available": 4.0,
+      "constraint": "The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks:\n1. For a class session, one worked example with two forecast tables for the same round: one as fitted, one with the active (binding) constraint slightly relaxed, so the teacher can point at a specific match and ask why its win probabilities changed (\"about the multipliers everyone explained nicely last time, and then silence\").\n2. Let students choose the league(s) for their own work.\n\nChange:\n- Add a short teaching artefact for the class (e.g. Practice 12 or the session before launch): one league-round, two forecast tables side by side (baseline fit vs. the binding constraint's bound relaxed by a small stated amount), the multiplier and strengths before and after, and one or two matches flagged where the home/draw/away probabilities move most, with a prompt question: why did this match's odds change, and how does that follow from the multiplier (sensitivity of the objective to the bound) and the shift in the two teams' strengths? Use a league/season that cannot be a held-out league (a past season, or a synthetic league labelled as such) and a demonstration constraint, so it does not hand students a ready model.\n- Optionally carry the same move into the defence: after the live change of the bound, the student also explains why one named match's probabilities moved.\n- In 'The eval set' and the DATA table, state explicitly that each student chooses the two leagues for their own eval set (any on football-data.co.uk; the UPL only as the optional extension).\n\nConstraints:\n- The brief sets no defence time; the teacher has 160 min for 40 students (~4.0 min each). Specify a defence format that fits, keeping the new-input check.\n- The held-out leagues are still named by the teacher after the deadline and must not be in the student's eval set; student choice of league applies only to their own eval set.\n- The worked example must not use a league or round that could become held-out, and must not prescribe the student's constraints or framing.\n\nKeep:\n- The sealed forecasts committed before kick-off plus back-cast rounds on three teacher-chosen leagues, the moved-result leakage test and reproducibility to 1e-6.\n- The student's own constrained problem with at least one binding constraint, the KKT and reduced-Hessian certificate, and the live change of the bound at the defence with a prediction before running.\n- Eval set of five past league-weeks from two leagues, built before the first model; UPL never a held-out league."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher asks for a class example with \"двома табличками прогнозів на той самий тур\" (one with the active constraint slightly relaxed) because students explain multipliers but go silent on consequences; the brief only has a live bound change at the defence about \"the direction of the multiplier and the strengths\", not match probabilities, so it is partial coverage and an additive teaching aid that touches no check. \"Лігу для своєї роботи хай вибирають самі\" is only implied (held-out leagues are \"not in the student's eval set\"), so it is written explicitly while held-out leagues stay teacher-chosen after the deadline; the engine also flags that ~4 min per student does not fit the unspecified individual defence."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "ChironTest2-A01",
+  "course": "ChironTest2",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "09:35 — взяли пшеницю за 2021-й. У Держстату рядок «Вінницька область», у нашому файлі з координатами — «Вінниця». Після першого злиття таблиць маємо нуль рядків :)",
+      "А тепер думаю, що якби в нас загубилась одна область, я б цього на захисті взагалі не помітила. Задачу вони розв’яжуть, сертифікат зійдеться, а куди подівся врожай цілої області?",
+      "Повертаю на доопрацювання. Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?"
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Повертаю на доопрацювання.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?",
+      "summary": "Додати до формату вхідних даних (і до прикладу) звіт зіставлення: яка область Держстату прив’язана до якого вузла з координатами і які рядки лишились без пари, щоб викладачка бачила це до запуску AMPL.",
+      "type": "data",
+      "clarity": 0.9,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "table_builder: Prompt plus code that turns the downloaded Derzhstat harvest table and the customs export table into the scenario file and the observed 2022 split, recording source, date and every cleaning step",
+        "Coordinates of oblast centres, ports and border crossings (shipped with the assignment in the instance format; ...)",
+        "two (commodity, year, closure list) combinations from the allowed list that the student has not run, built by the student's pipeline from the raw tables",
+        "The checker passes on every scenario ... a second run reproduces every number to six decimals."
+      ],
+      "preserve": [
+        "Held-out scenarios: two built by the student's pipeline from raw tables after the deadline plus one teacher-written file; the student never sees them",
+        "Exact-arithmetic certificate checker and reproduction from a clean clone",
+        "Student's own choice of resilience measure and model form",
+        "Students find and download the Derzhstat tables themselves; sources and dates in file headers"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Профіль: 40 студентів, 2 сесії захисту по 80 хв (160 хв), а пропозиція закладає 10 хв на студента (≈400 хв) — ризик часу на захист, незалежно від цієї правки. Сама правка додає один артефакт на сценарій і не збільшує час захисту.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 2.7,
+        "why": "ризик 0.0, виграш 2.7"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: before AMPL runs, she wants to see which Derzhstat oblast was matched to which coordinate node and which rows were left without a match. In class the 2021 wheat table had \"Вінницька область\" while the coordinates file had \"Вінниця\", and the first merge returned zero rows; a silently dropped oblast would still solve and certify. She asks for this in the example input data.\nChange: (1) Add a join report to the published scenario format: one row per Derzhstat source row with the source name, the matched node id, the matching rule used, and the volume, plus an explicit list of unmatched rows on both sides (Derzhstat rows with no node, nodes with no supply), and the total supply before and after the join. (2) Show this report filled in for the example input in the assignment template, including one deliberately unmatched row. (3) table_builder writes the report for every scenario it builds, including the held-out scenarios built from raw tables; the planner refuses to run, or marks the run as failed, if any row is unmatched or the before/after totals differ, unless the student lists the exclusion with a reason. (4) Add the join report check to the eval set and to the 'It worked when' line of the held-out check.\nConstraints: Do not ship a finished oblast-to-node crosswalk for all oblasts; the student builds the matching rule and records it. Keep held-out scenarios unseen by students. The report must be readable without opening the code.\nKeep: the held-out design (two pipeline-built scenarios plus one teacher file, chosen after the deadline), the exact-arithmetic checker, clean-clone reproduction to six decimals, the student's own resilience measure and model form, sources and dates in file headers."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка повертає на доопрацювання («Повертаю на доопрацювання») з одним чітким запитом: бачити «яку область до якого вузла прив’язали і що залишилось без пари» до запуску AMPL. У пропозиції table_builder лише записує «source, date and every cleaning step», звіту зіставлення немає; правка посилює перевірку held-out сценаріїв, які будуються з сирих таблиць, і нічого не забирає в студента, тому рушій дав revise."
+}

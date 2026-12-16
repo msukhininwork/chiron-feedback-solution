@@ -1,0 +1,711 @@
+{
+  "course": "ChironTest1",
+  "title": "Neural Computer Science",
+  "note": "Силабусу в пакеті немає. Факти взято з п'яти пропозицій Хірона (A01, A02, A03, A04, A06): Lecture 3 — тиждень 3, Lecture 4 і Practice 4 — тиждень 4, Practice 8 — тиждень 6, Practice 10 — тиждень 7; research syncs Practice 8 і 10 по 10 балів; фінальний захист 60 балів; бонус «other agreed tasks» до +20; результат навчання 2 — розпізнавання артефактів. РЕКОНСТРУЙОВАНО: теми всіх лекцій і практик, формулювання результатів навчання (крім суті LO2), формат тижнів 5–13 (дві практики на тиждень, без лекцій), решта 20 балів схеми (два research syncs на Practice 12 і 14), тиждень фінального захисту (13), години на всі блоки, тривалість лекцій (80 хв), defense_min не вказано ніде. Профіль викладача вигаданий. A06 — bonus: true (бонус понад 100 за текстом; після розширення схеми).",
+  "weeks": 13,
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Завантажувати, епохувати й описувати ЕЕГ (MNE/MOABB): спектр, ритми, події",
+      "bloom": 3
+    },
+    {
+      "id": "LO2",
+      "text": "Розпізнавати артефакти й оцінювати, чи запис здатен нести висновок",
+      "bloom": 4
+    },
+    {
+      "id": "LO3",
+      "text": "Будувати й чесно валідувати декодери: поділ за суб'єктами без витоку, рівень випадковості, контроль",
+      "bloom": 5
+    },
+    {
+      "id": "LO4",
+      "text": "Порівнювати мозкові сигнали з представленнями моделей (кодувальні моделі, вирівнювання ембедингів)",
+      "bloom": 4
+    },
+    {
+      "id": "LO5",
+      "text": "Проводити відтворюване дослідження: попередня реєстрація, held-out перевірка, усний захист власного рішення",
+      "bloom": 6
+    }
+  ],
+  "concepts": {
+    "eeg": {
+      "name": "Сигнал ЕЕГ, монтаж, епохи (MNE/MOABB)",
+      "requires": []
+    },
+    "spectral": {
+      "name": "Спектральні ознаки, ритми",
+      "requires": [
+        "eeg"
+      ]
+    },
+    "artifacts": {
+      "name": "Артефакти й очищення (ICA)",
+      "requires": [
+        "eeg"
+      ]
+    },
+    "stats": {
+      "name": "Рівень випадковості, bootstrap, перестановковий тест, контроль з перемішаними мітками",
+      "requires": [
+        "eeg"
+      ]
+    },
+    "decoding": {
+      "name": "Декодування уявного руху (CSP, лінійні класифікатори)",
+      "requires": [
+        "spectral",
+        "stats"
+      ]
+    },
+    "transfer": {
+      "name": "Перенесення між людьми, поділ за суб'єктами, витік даних",
+      "requires": [
+        "decoding"
+      ]
+    },
+    "encoding": {
+      "name": "Кодувальні моделі мозок ↔ мовна модель",
+      "requires": [
+        "stats"
+      ]
+    },
+    "alignment": {
+      "name": "Вирівнювання ЕЕГ з ембедингами моделей",
+      "requires": [
+        "decoding"
+      ]
+    },
+    "prereg": {
+      "name": "Попередня реєстрація, відтворюваність, held-out",
+      "requires": [
+        "stats"
+      ]
+    },
+    "readout": {
+      "name": "Звіт для читача: що число не каже, перевірка чисел",
+      "requires": [
+        "prereg"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "id": "L1",
+      "type": "lecture",
+      "title": "Lecture 1 + Practice 1: ЕЕГ як сигнал — епохи, спектр",
+      "start": 1,
+      "end": 1,
+      "introduces": [
+        "eeg",
+        "spectral"
+      ],
+      "requires": [],
+      "outcomes": [
+        "LO1"
+      ],
+      "hours": 3,
+      "formative": true,
+      "why": "Реконструйовано: тема не названа в пропозиціях. Старт курсу — дані й інструменти (MNE/MOABB), на яких стоять усі завдання Хірона. Формативна перевірка (ітерація 3): студент здає завантажений і епохований запис з одним спектром, асистент дає фідбек до тижня 2 — без балів, ваги схеми не змінюються. Лекція: композитор пропонує вставити питання/міні-задачу кожні 15–20 хв (peer instruction) — звідси longest_passive_min 20 і активні хвилини лекції; це пропозиція, не факт силабусу.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 100,
+        "icap": "A",
+        "longest_passive_min": 20
+      },
+      "checkpoints": 1
+    },
+    {
+      "id": "L2",
+      "type": "lecture",
+      "title": "Lecture 2 + Practice 2: артефакти й статистика проти випадковості",
+      "start": 2,
+      "end": 2,
+      "introduces": [
+        "artifacts",
+        "stats"
+      ],
+      "requires": [
+        "eeg"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO2"
+      ],
+      "hours": 3,
+      "formative": true,
+      "why": "Реконструйовано. Розпізнавання артефактів — результат навчання 2 силабусу (згадано в A02). Рівень випадковості й контролі потрібні A01/A03/A04 з тижня 4. Формативна перевірка: короткий розбір запису з артефактами з фідбеком асистента наприкінці практики (checkpoint), щоб перший фідбек був на тижні 3, а не 5. Лекція: композитор пропонує вставити питання/міні-задачу кожні 15–20 хв (peer instruction) — звідси longest_passive_min 20 і активні хвилини лекції; це пропозиція, не факт силабусу.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 100,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "checkpoints": 1
+    },
+    {
+      "id": "L3",
+      "type": "lecture",
+      "title": "Lecture 3 + Practice 3: декодування уявного руху, перенесення між людьми",
+      "start": 3,
+      "end": 3,
+      "introduces": [
+        "decoding",
+        "transfer"
+      ],
+      "requires": [
+        "spectral",
+        "stats"
+      ],
+      "outcomes": [
+        "LO3",
+        "LO5"
+      ],
+      "hours": 3,
+      "formative": true,
+      "why": "Lecture 3 і Practice 3 — факт (A01 стартує в понеділок після Lecture 3; A01 питає, чи Practice 3 уже робить leave-one-subject-out на BCI IV 2a). Тема реконструйована. Seeds і відтворюваний ноутбук — формативна підготовка до LO5. Лекція: композитор пропонує вставити питання/міні-задачу кожні 15–20 хв (peer instruction) — звідси longest_passive_min 20 і активні хвилини лекції; це пропозиція, не факт силабусу.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 100,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "artifacts"
+      ]
+    },
+    {
+      "id": "L4",
+      "type": "lecture",
+      "title": "Lecture 4 + Practice 4: мозок і моделі — кодувальні моделі, вирівнювання з ембедингами",
+      "start": 4,
+      "end": 4,
+      "introduces": [
+        "encoding",
+        "alignment"
+      ],
+      "requires": [
+        "stats",
+        "decoding"
+      ],
+      "outcomes": [
+        "LO4"
+      ],
+      "hours": 3,
+      "formative": true,
+      "why": "Lecture 4 на тижні 4 — факт (A04 стартує в понеділок тижня Lecture 4); «Practice 4 aligns once in class on one notebook» — факт з A03. Тема лекції реконструйована. Лекція: композитор пропонує вставити питання/міні-задачу кожні 15–20 хв (peer instruction) — звідси longest_passive_min 20 і активні хвилини лекції; це пропозиція, не факт силабусу.",
+      "session": {
+        "lecture_min": 80,
+        "practice_min": 80,
+        "active_min": 100,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "stats"
+      ]
+    },
+    {
+      "id": "A01",
+      "type": "chiron",
+      "title": "Transfer estimator for EEG decoders across people",
+      "start": 4,
+      "end": 6,
+      "requires": [
+        "decoding",
+        "transfer",
+        "stats"
+      ],
+      "outcomes": [
+        "LO3",
+        "LO5"
+      ],
+      "hours": 12,
+      "weight": 10,
+      "deadline": 5,
+      "heldout_week": 6,
+      "defense_week": 6,
+      "checkpoints": 1,
+      "replaces": "Practice 8 research sync",
+      "case": "ChironTest1-A01",
+      "why": "Рішення викладачки: revise — додати стартову конфігурацію на CPU (≤20 хв, викладачка проганяє сама перед заняттям), яка не стає спільною конфігурацією для захисту; held-out, бал і дати не змінюються. Видача тиждень 4 (після Lecture 3), дедлайн неділя тижня 5, held-out і захист на Practice 8 (тиждень 6). 10 балів замість research sync Practice 8. Години (12) — оцінка композитора за обсягом (2 тижні, у тексті немає). defense_min не вказано в тексті (feasibility: ~6.7 хв/студ. доступно) — поле пропущено.",
+      "bloom": 5,
+      "aias": 4,
+      "choice": true
+    },
+    {
+      "id": "A04",
+      "type": "chiron",
+      "title": "Brain versus language model similarity tester",
+      "start": 4,
+      "end": 6,
+      "requires": [
+        "encoding",
+        "stats"
+      ],
+      "outcomes": [
+        "LO4",
+        "LO5"
+      ],
+      "hours": 12,
+      "weight": 10,
+      "deadline": 5,
+      "heldout_week": 6,
+      "defense_week": 6,
+      "checkpoints": 1,
+      "replaces": "Practice 8 research sync",
+      "case": "ChironTest1-A04",
+      "why": "Рішення відкрите (reject_change): викладачка просила зняти власні запуски («одна модель, одна стаття», бо на цьому тижні інший захист); Хірон правку відхилив і запропонував компроміс — чекаємо її реакції. На лінії в первісній редакції. Претендує на той самий слот Practice 8 research sync, що й A01 — не обираю за викладачку. Години (12) — оцінка композитора.",
+      "bloom": 5,
+      "aias": 4,
+      "choice": true
+    },
+    {
+      "id": "A06",
+      "type": "chiron",
+      "title": "Forecast who can drive an imagined-movement BCI",
+      "start": 4,
+      "end": 7,
+      "requires": [
+        "decoding",
+        "transfer",
+        "stats"
+      ],
+      "outcomes": [
+        "LO3",
+        "LO5"
+      ],
+      "hours": 15,
+      "weight": 8,
+      "deadline": 6,
+      "heldout_week": 7,
+      "defense_week": 7,
+      "checkpoints": 2,
+      "replaces": "Bonus activities (other agreed tasks)",
+      "case": "ChironTest1-A06",
+      "why": "Схвалено без правок (close_approved), місце на захисті викладачка залишила. Бонус: 8 балів у категорії «other agreed tasks» (кап +20), понад 100-бальну схему — тому сума ваг > 100. Дати з тексту: видача 2026-11-16 (тиж. 4), дедлайн 2026-12-06 (тиж. 6), held-out 2026-12-08 і захист 2026-12-10 (тиж. 7). Години (15, 3 тижні, необов'язкове) — оцінка композитора.",
+      "bloom": 5,
+      "aias": 4,
+      "choice": true,
+      "bonus": true
+    },
+    {
+      "id": "P5",
+      "type": "lecture",
+      "title": "Practices 5–6: попередня реєстрація і відтворюваність",
+      "start": 5,
+      "end": 5,
+      "outcomes": [
+        "LO2",
+        "LO5"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано (Practices 5–6 на тижні 5 виведено з нумерації: Practice 4 — тиждень 4, Practice 8 — тиждень 6). Підтримує чекпойнти A01/A04/A06 і старт A03.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "introduces": [
+        "prereg"
+      ],
+      "retrieves": [
+        "decoding",
+        "artifacts"
+      ],
+      "mixes": [
+        "decoding",
+        "artifacts"
+      ]
+    },
+    {
+      "id": "A03",
+      "type": "chiron",
+      "title": "What a cheap cap lets a machine infer",
+      "start": 5,
+      "end": 7,
+      "requires": [
+        "alignment",
+        "decoding",
+        "stats"
+      ],
+      "outcomes": [
+        "LO3",
+        "LO4",
+        "LO5"
+      ],
+      "hours": 12,
+      "weight": 10,
+      "deadline": 6,
+      "heldout_week": 7,
+      "defense_week": 7,
+      "checkpoints": 1,
+      "replaces": "Practice 10 research sync",
+      "case": "ChironTest1-A03",
+      "why": "Рішення: revise — лише формулювання: одне речення на початку, що шолом купувати не треба і що «дешевий шолом» симулюється зміною готових записів THINGS-EEG2; методику не чіпати. Видача тиждень 5 (після Practice 4), дедлайн тиждень 6, held-out і захист на Practice 10 (тиждень 7). Години (12) — оцінка композитора.",
+      "bloom": 4,
+      "aias": 4,
+      "choice": true
+    },
+    {
+      "id": "P6",
+      "type": "lecture",
+      "title": "Practices 7–8: held-out прогони і захисти Practice 8",
+      "start": 6,
+      "end": 6,
+      "outcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Practice 8 — факт: захисти A01/A04 (слот індивідуального захисту). Друга пара реконструйована.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "I",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "transfer",
+        "encoding",
+        "prereg"
+      ],
+      "mixes": [
+        "transfer",
+        "encoding"
+      ]
+    },
+    {
+      "id": "P7",
+      "type": "lecture",
+      "title": "Practices 9–10: захисти Practice 10",
+      "start": 7,
+      "end": 7,
+      "outcomes": [
+        "LO2",
+        "LO4"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Practice 10 — факт: захисти A03 і A06 (2026-12-10). Друга пара реконструйована.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "I",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "alignment",
+        "artifacts"
+      ],
+      "mixes": [
+        "alignment",
+        "artifacts"
+      ]
+    },
+    {
+      "id": "P8",
+      "type": "lecture",
+      "title": "Practices 11–12: звіт для читача; research sync",
+      "start": 8,
+      "end": 8,
+      "outcomes": [
+        "LO5",
+        "LO3"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано. Вводить перевірку чисел у звіті (number checker з брифів) для командного проєкту.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "introduces": [
+        "readout"
+      ],
+      "retrieves": [
+        "stats",
+        "prereg"
+      ],
+      "mixes": [
+        "decoding",
+        "encoding"
+      ]
+    },
+    {
+      "id": "RS12",
+      "type": "test",
+      "title": "Research sync (Practice 12) — реконструйовано",
+      "start": 8,
+      "end": 8,
+      "requires": [
+        "decoding",
+        "stats"
+      ],
+      "outcomes": [
+        "LO2",
+        "LO3",
+        "LO5"
+      ],
+      "hours": 6,
+      "weight": 10,
+      "deadline": 8,
+      "why": "РЕКОНСТРУЙОВАНО: у пропозиціях названі лише research syncs Practice 8 і 10 (по 10 балів: 5 командні + 5 індивідуальний захист) і фінальний захист 60 балів; решта 20 балів схеми не названа. Припущення: ще два research syncs по 10 на Practice 12 і 14.",
+      "bloom": 4,
+      "aias": 4
+    },
+    {
+      "id": "P9",
+      "type": "lecture",
+      "title": "Practices 13–14: командний проєкт, змішана практика",
+      "start": 9,
+      "end": 9,
+      "outcomes": [
+        "LO1",
+        "LO4"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано: робота над командним проєктом.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "encoding",
+        "prereg",
+        "transfer"
+      ],
+      "mixes": [
+        "transfer",
+        "alignment"
+      ]
+    },
+    {
+      "id": "RS14",
+      "type": "test",
+      "title": "Research sync (Practice 14) — реконструйовано",
+      "start": 9,
+      "end": 9,
+      "requires": [
+        "encoding",
+        "alignment"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO4",
+        "LO5"
+      ],
+      "hours": 6,
+      "weight": 10,
+      "deadline": 9,
+      "why": "РЕКОНСТРУЙОВАНО (див. RS12): друга половина невідомих 20 балів схеми.",
+      "bloom": 4,
+      "aias": 4
+    },
+    {
+      "id": "P10",
+      "type": "lecture",
+      "title": "Practices 15–16: командний проєкт",
+      "start": 10,
+      "end": 10,
+      "outcomes": [
+        "LO2",
+        "LO3"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "artifacts",
+        "decoding"
+      ],
+      "mixes": [
+        "artifacts",
+        "decoding"
+      ]
+    },
+    {
+      "id": "P11",
+      "type": "lecture",
+      "title": "Practices 17–18: командний проєкт",
+      "start": 11,
+      "end": 11,
+      "outcomes": [
+        "LO3",
+        "LO4"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "C",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "transfer",
+        "alignment"
+      ],
+      "mixes": [
+        "transfer",
+        "encoding"
+      ]
+    },
+    {
+      "id": "P12",
+      "type": "lecture",
+      "title": "Practices 19–20: репетиція захисту",
+      "start": 12,
+      "end": 12,
+      "outcomes": [
+        "LO1",
+        "LO5"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано: формативна репетиція перед фінальним захистом.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "I",
+        "longest_passive_min": 20
+      },
+      "retrieves": [
+        "stats",
+        "readout",
+        "encoding"
+      ],
+      "mixes": [
+        "stats",
+        "alignment"
+      ]
+    },
+    {
+      "id": "P13",
+      "type": "lecture",
+      "title": "Practices 21–22: фінальні презентації",
+      "start": 13,
+      "end": 13,
+      "outcomes": [
+        "LO5"
+      ],
+      "hours": 2.5,
+      "formative": true,
+      "why": "Реконструйовано: тиждень фінального захисту.",
+      "session": {
+        "lecture_min": 0,
+        "practice_min": 160,
+        "active_min": 130,
+        "icap": "I",
+        "longest_passive_min": 20
+      }
+    },
+    {
+      "id": "FD",
+      "type": "test",
+      "title": "Фінальний захист командного проєкту",
+      "start": 10,
+      "end": 13,
+      "requires": [
+        "artifacts",
+        "decoding",
+        "transfer",
+        "stats",
+        "encoding",
+        "alignment",
+        "prereg",
+        "readout"
+      ],
+      "outcomes": [
+        "LO1",
+        "LO2",
+        "LO3",
+        "LO4",
+        "LO5"
+      ],
+      "hours": 36,
+      "weight": 60,
+      "deadline": 13,
+      "why": "Факт: «the final defence stays at 60 points». Тиждень 13 і фінальна фаза роботи з тижня 10 — реконструкція; години (36) — оцінка композитора. Хвилини на командний захист не названі, тож defense_week не ставлю.",
+      "bloom": 6,
+      "aias": 4
+    }
+  ],
+  "parked": [
+    {
+      "id": "A02",
+      "title": "Brain share auditor for any EEG recording",
+      "case": "ChironTest1-A02",
+      "why": "Викладачка відмовилася (close_declined, «Пас цього разу»): немає людини, яка розпізнає сумнівні ICA-компоненти; інший дедлайн чи файл не допоможе. Повертатися, коли з'явиться експерт з артефактів ЕЕГ."
+    }
+  ],
+  "annotation_note": "Поля bloom, aias, session (ICAP), retrieves, mixes, choice, hours — розмітка компонувальника (ШІ) за текстами пропозицій і профілем (AIAS-4: усі брифи дозволяють ШІ писати весь код); у реальному курсі їх підтверджує викладач.",
+  "composer_log": [
+    {
+      "iteration": 1,
+      "total": 0.64,
+      "changed": [
+        "Базова лінія: тижні, дедлайни, held-out, захисти, ваги й заміни — з пропозицій A01, A03, A04, A06; A02 у parked (close_declined); A01/A03 на лінії (revise), A04 на лінії як є (reject_change, рішення відкрите), A06 на лінії (close_approved). Лекції/практики, LO, решта 20 балів схеми — реконструкція (див. note)."
+      ],
+      "left_red": [
+        "W2, W7, S2, S3, Q4, S6, K6, E3 — див. наступні ітерації"
+      ]
+    },
+    {
+      "iteration": 2,
+      "total": 0.73,
+      "changed": [
+        "E3 (80 → 20 хв): у лекціях L1–L4 пропоную вставити питання/міні-задачу кожні 15–20 хв (Freeman 2014; ICAP) — описано у why кожної лекції; це пропозиція, не факт.",
+        "K6 (0/6 → 5/6): у практиках тижнів 8–12 додано 1–2 задачі з попередніх модулів (mixes), biglan_hard = 0.8 (Brunmair & Richter 2019).",
+        "S6 (тиждень 5 → 3): формативний checkpoint на Practice 2 (розбір запису з артефактами з фідбеком асистента), без балів.",
+        "E1/E2: практики тижнів 5–13 — щонайменше 130 активних хвилин із 160, найдовший пасивний відрізок ≤ 20 хв (реконструкція формату)."
+      ],
+      "left_red": [
+        "W2, W7, S2, S3, Q4 — див. ітерацію 3"
+      ]
+    },
+    {
+      "iteration": 3,
+      "total": 0.74,
+      "changed": [
+        "S6 (тиждень 3 → 2): формативний checkpoint наприкінці Practice 1 (завантажений і епохований запис + спектр, фідбек асистента до тижня 2), без балів — ваги схеми не змінено."
+      ],
+      "left_red": [
+        "S3 (1 конфлікт) і S2 (118): A01 і A04 обидва претендують на слот Practice 8 research sync (10 балів) — A04 чекає рішення викладачки (reject_change), обирати між ними не моє. Ще +8 — A06 як бонус понад 100-бальну схему (other agreed tasks). Без дубля й бонусу сума = 100 (з реконструйованими RS12/RS14).",
+        "W7 (3.0×): на тижні 6 захисти A01+A04, на тижні 7 — A03+A06; defense_min у текстах немає, рушій бере 10 хв × 24 студенти = 480 хв проти 160 хв пар. Це розклад і відкрите рішення по A04 (викладачка сама писала про «ще інший захист» цього тижня); вирішує викладачка / Хірон (формат захисту ~6.7 хв/студ.).",
+        "W2 (2.07, тиждень 5): на тиждень 5 припадають A01, A04, A06 і A03 — тижні завдань Хірона не мої; половина піку — дубль A01/A04 на один слот, A06 — необов'язковий бонус. Години завдань — мої оцінки, підганяти їх під метрику не став.",
+        "Q4 (51%, жовто-червоне Q3 0.30): фінальний захист 60 балів — факт із пропозицій («the final defence stays at 60 points»), схема викладача.",
+        "W4 (жовте, 2 дедлайни на тижні 5): A01 і A04 — ті самі альтернативи на один слот.",
+        "I6 (жовте, 1): A04 — відкрите рішення викладачки."
+      ]
+    }
+  ]
+}

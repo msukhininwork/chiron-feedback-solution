@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ChironTest1-A01",
+    "assignment": "cases/ChironTest1/A01.md",
+    "feedback": "cases/ChironTest1/review-letter.feedback.txt"
+  },
+  {
+    "id": "ChironTest1-A02",
+    "assignment": "cases/ChironTest1/A02.md",
+    "feedback": "cases/ChironTest1/review-letter.feedback.txt"
+  },
+  {
+    "id": "ChironTest1-A03",
+    "assignment": "cases/ChironTest1/A03.md",
+    "feedback": "cases/ChironTest1/review-letter.feedback.txt"
+  },
+  {
+    "id": "ChironTest1-A04",
+    "assignment": "cases/ChironTest1/A04.md",
+    "feedback": "cases/ChironTest1/A04.feedback.txt"
+  },
+  {
+    "id": "ChironTest1-A06",
+    "assignment": "cases/ChironTest1/A06.md",
+    "feedback": "cases/ChironTest1/A06.feedback.txt"
+  },
+  {
+    "id": "ChironTest2-A01",
+    "assignment": "cases/ChironTest2/A01.md",
+    "feedback": "cases/ChironTest2/A01.feedback.txt"
+  },
+  {
+    "id": "ChironTest2-A07",
+    "assignment": "cases/ChironTest2/A07.md",
+    "feedback": "cases/ChironTest2/A07.feedback.txt"
+  },
+  {
+    "id": "ChironTest2-A08",
+    "assignment": "cases/ChironTest2/A08.md",
+    "feedback": "cases/ChironTest2/A08.feedback.txt"
+  },
+  {
+    "id": "ChironTest2-A09",
+    "assignment": "cases/ChironTest2/A09.md",
+    "feedback": "cases/ChironTest2/A09.feedback.txt"
+  },
+  {
+    "id": "ChironTest2-A11",
+    "assignment": "cases/ChironTest2/A11.md",
+    "feedback": "cases/ChironTest2/A11.feedback.txt"
+  },
+  {
+    "id": "ChironTest3-A22",
+    "assignment": "cases/ChironTest3/A22.md",
+    "feedback": "cases/ChironTest3/A22.feedback.txt"
+  },
+  {
+    "id": "ChironTest3-A23",
+    "assignment": "cases/ChironTest3/A23.md",
+    "feedback": "cases/ChironTest3/A23.feedback.txt"
+  },
+  {
+    "id": "ChironTest3-A24",
+    "assignment": "cases/ChironTest3/A24.md",
+    "feedback": "cases/ChironTest3/A24.feedback.txt"
+  },
+  {
+    "id": "ChironTest3-A25",
+    "assignment": "cases/ChironTest3/A25.md",
+    "feedback": "cases/ChironTest3/A25.feedback.txt"
+  },
+  {
+    "id": "ChironTest3-A26",
+    "assignment": "cases/ChironTest3/A26.md",
+    "feedback": "cases/ChironTest3/A26.feedback.txt"
+  },
+  {
+    "id": "ChironTest4-A02",
+    "assignment": "cases/ChironTest4/A02.md",
+    "feedback": "cases/ChironTest4/review-memo.feedback.txt"
+  },
+  {
+    "id": "ChironTest4-A03",
+    "assignment": "cases/ChironTest4/A03.md",
+    "feedback": "cases/ChironTest4/review-memo.feedback.txt"
+  },
+  {
+    "id": "ChironTest4-A04",
+    "assignment": "cases/ChironTest4/A04.md",
+    "feedback": "cases/ChironTest4/review-memo.feedback.txt"
+  },
+  {
+    "id": "ChironTest4-A06",
+    "assignment": "cases/ChironTest4/A06.md",
+    "feedback": "cases/ChironTest4/review-memo.feedback.txt"
+  },
+  {
+    "id": "ChironTest4-A07",
+    "assignment": "cases/ChironTest4/A07.md",
+    "feedback": "cases/ChironTest4/review-memo.feedback.txt"
+  },
+  {
+    "id": "ChironTest5-A02",
+    "assignment": "cases/ChironTest5/A02.md",
+    "feedback": "cases/ChironTest5/A02.feedback.txt"
+  },
+  {
+    "id": "ChironTest5-A03",
+    "assignment": "cases/ChironTest5/A03.md",
+    "feedback": "cases/ChironTest5/A03.feedback.txt"
+  },
+  {
+    "id": "ChironTest5-A04",
+    "assignment": "cases/ChironTest5/A04.md",
+    "feedback": "cases/ChironTest5/A04.feedback.txt"
+  },
+  {
+    "id": "ChironTest5-A05",
+    "assignment": "cases/ChironTest5/A05.md",
+    "feedback": "cases/ChironTest5/A05.feedback.txt"
+  },
+  {
+    "id": "ChironTest5-A06",
+    "assignment": "cases/ChironTest5/A06.md",
+    "feedback": "cases/ChironTest5/A06.feedback.txt"
+  }
+]

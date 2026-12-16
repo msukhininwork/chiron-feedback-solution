@@ -1,0 +1,109 @@
+{
+  "id": "ChironTest5-A04",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.",
+      "Маю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "А можна на захисті відповідати письмово?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок. Маю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+      "summary": "Додати для всіх студентів опцію письмового захисту: викладачка дає нову послідовність на місці, студент при ній запускає класифікатор і пояснює висновок письмово на аркуші.",
+      "type": "accessibility",
+      "clarity": 0.9,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon, and makes one live change (moves the sequence to the other space) and reruns",
+        "defends one held-out sequence live"
+      ],
+      "preserve": [
+        "a sequence the student has not seen, given on the spot, run live on the student's classifier in front of the teacher",
+        "explanation of the dual witness or the epsilon behind the verdict",
+        "the one live change (move the sequence to the other space) and rerun",
+        "9 held-out sequences after the deadline, clean-clone re-run by the TA"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": 10,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Захист — 10 хв на студента в туторіалі 2026-12-18; профіль: 28 студентів, 1 сесія по 80 хв. Письмова опція може частково йти паралельно (кілька студентів пишуть одночасно), але запуск класифікатора «при мені» лишається індивідуальним.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "ризик 0.0, виграш 0.0",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "needed_min": 280,
+      "available_min": 80,
+      "ratio": 3.5,
+      "constraint": "Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check."
+    ],
+    "borderline": false,
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: (R1) allow a written defence: the teacher gives a new sequence on the spot, the student runs the classifier in front of her and explains on paper where the verdict comes from. She wants this written into the brief as an option open to every student, so nobody has to ask for it in front of the group.\nChange: In the defence paragraph (The check) and in the summary paragraph, describe two equivalent formats any student may choose without giving a reason: oral, or written. In the written format the teacher gives one sequence the student has not seen, the student runs the classifier live in front of the teacher, and writes on a sheet why the verdict holds (the dual witness or the epsilon, and the theorem used), then makes the one live change and records the rerun on the same sheet. State that both formats are graded by the same criteria. Do not describe the option as an accommodation for a particular student.\nConstraints: Individual defence needs ~280 min (28 students x 10 min) but the teacher has 80 min; the defence format must fit the available time without dropping the new-input check.\nKeep: a sequence the student has not seen, given at the defence and run live on the submitted classifier; the explanation of the dual witness or epsilon; the live change (move the sequence to the other space) and rerun; the nine held-out sequences chosen after the deadline with the TA's clean-clone re-run and the pass mark of 6 of 9; the student's choice of formula class and dual witnesses; the AI log and verification table."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка просить письмовий формат захисту, але сама зберігає ключову перевірку: «Нову послідовність даю на місці, студент при мені запускає класифікатор» — тож нові дані на захисті лишаються, і правка доступності не послаблює принципів. Прохання «вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі» визначило формулювання: опція для всіх, без згадки про конкретного студента. Код додав обмеження: 10 хв індивідуального захисту на 28 студентів не вміщуються в одну пару на 80 хв."
+}

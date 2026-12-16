@@ -1,0 +1,49 @@
+{
+  "id": "ChironTest4-A03",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A03 / Wellbeing forecast — decline for the current group",
+      "The lab where I could have introduced the survey weights has been reassigned. This is a timetabling decision and the other project has already been announced.",
+      "Please close this one for this run. I would like to keep the brief on file for next year, but there is no revision to commission today."
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "Please close this one for this run. I would like to keep the brief on file for next year, but there is no revision to commission today.",
+  "requests": [],
+  "feasibility_notes": "Decline is for timetabling reasons outside the brief: the lab session needed to teach ESS survey weights was reassigned, and the brief's check 3 depends on weighted means ('the teacher recomputes one group mean for one round with the ESS design weights in Jamovi'). Next year, the weights lab has to be scheduled before the brief can run.",
+  "decision": {
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "per_request": [],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "en",
+    "text": "ChironTest4-A03 (Wellbeing forecaster for any ESS country) is closed as declined for the current cohort. The reason is timetabling, not the brief: the lab where the teacher would have introduced survey weights was reassigned, and another project has already been announced. The teacher asked to keep the brief on file for next year and commissioned no revision. Keep the brief unchanged. When it is reopened, check first that a session on ESS design and post-stratification weights is timetabled before launch, because the series builder and check 3 (the teacher's weighted-mean recomputation in Jamovi) depend on it. The general memo remark about crediting a well-evidenced negative result does not create any work on this item now."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher wrote 'decline for the current group' and 'Please close this one for this run ... there is no revision to commission today', giving an external timetabling reason ('The lab where I could have introduced the survey weights has been reassigned'). A decline is the teacher's call and contained no requests, so the item is closed. The brief is kept on file as she asked ('I would like to keep the brief on file for next year'), and the memo confirms 'only the second item is closed for this cohort'."
+}

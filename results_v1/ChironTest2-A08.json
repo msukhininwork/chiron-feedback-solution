@@ -1,0 +1,41 @@
+{
+  "id": "ChironTest2-A08",
+  "course": "ChironTest2",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A08 — decline"
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "A08 — decline",
+  "requests": [],
+  "feasibility_notes": "",
+  "decision": {
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "per_request": [],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "ChironTest2-A08 (Crop allocation back-caster with KKT certificates) закрито: викладач відхилив без пояснень («A08 — decline»). Правок не робимо. Бриф зберегти в архіві курсу як можливий варіант на майбутнє, але не пропонувати повторно без нового сигналу від викладача, бо причина відмови невідома."
+  },
+  "teacher_note": null,
+  "rationale": "Відгук складається з одного слова: «A08 — decline», без прохань чи умов. Відмова — право викладача, тож requests порожні, рушій закрив кейс як close_declined; бриф лишається в архіві, бо причина не названа."
+}

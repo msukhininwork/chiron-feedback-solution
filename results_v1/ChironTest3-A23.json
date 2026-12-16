@@ -1,0 +1,42 @@
+{
+  "id": "ChironTest3-A23",
+  "course": "ChironTest3",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "Не беремо.",
+      "До теми мобільності повернуся з іншим набором студентів."
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "Не беремо.",
+  "requests": [],
+  "feasibility_notes": "",
+  "decision": {
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "per_request": [],
+    "weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0,
+      "workload": 1.0
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "uk",
+    "text": "A23 (Social mobility by cohort) закрито: викладачка відмовилася («Не беремо.») без прохань про правки. Бриф зберегти на майбутнє: вона пише «До теми мобільності повернуся з іншим набором студентів». Причини відмови не названо, тож бриф лишається без змін."
+  },
+  "teacher_note": null,
+  "rationale": "Відгук містить пряму відмову «Не беремо.» і жодного запиту на зміни, тому рішення close_declined; відмова — право викладача і не оцінюється. Фраза «повернуся з іншим набором студентів» означає, що тема цікава, тож бриф варто зберегти для наступного потоку."
+}

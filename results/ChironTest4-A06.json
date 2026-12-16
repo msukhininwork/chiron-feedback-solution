@@ -1,0 +1,116 @@
+{
+  "id": "ChironTest4-A06",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "The students in this group are quite good at making output look convincing.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "The requests are different even where the marking concern is the same.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A06 / Replication forecast — suggested shortcut from our meeting",
+      "Preparing a genuinely new paper for every demonstration will be difficult.",
+      "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable.",
+      "I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+      "summary": "Publish the whole study bank with replication outcomes at the start, let teams develop against it, and grade on their best score on that same bank instead of on studies they never saw.",
+      "type": "assessment",
+      "clarity": 0.9,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": -2,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "After the deadline the teacher picks studies the student never saw, from a replication project with known outcomes, runs the pipeline and scores the forecasts with a Brier score against a base-rate guess.",
+        "How many: 8 studies with known replication outcomes, drawn from Many Labs 2 or the Social Sciences Replication Project, outside the student's listed fitting set.",
+        "the success criterion the student wrote into the README at launch is applied as written and not as later softened",
+        "Data stays out: The replication outcome of any study used as a test case"
+      ],
+      "preserve": [
+        "scoring on studies whose outcomes were not used for development, after the rule is frozen",
+        "Brier score against the constant base-rate forecast",
+        "the success criterion fixed in the README before results are seen",
+        "the keyless scoring step with no model call"
+      ],
+      "acceptable_alternative": "Keep the one small bank but split it before Monday: the teacher draws 8 studies at random and publishes the bank without their outcome codes. Teams develop against the rest with outcomes. By Friday each team freezes its rule (tagged commit), then the teacher reveals the 8 outcomes and computes the Brier score against the base rate. The study named in the defence is drawn from the same 8, so no new paper has to be prepared for each demonstration."
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "The teacher's real constraint is preparation time (“a genuinely new paper for every demonstration”). The brief already draws held-out studies from existing public projects, so no new paper is needed. One shared reserved set of 8 rows serves every team and the in-room demonstration. Defence minutes per student are not stated.",
+  "decision": {
+    "version": 2,
+    "decision": "reject_change",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 3.0,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: held_out",
+        "borderline": false
+      }
+    ],
+    "feasibility": {
+      "status": "green",
+      "available_min": 160,
+      "minutes_per_student_available": 8.9,
+      "constraint": null
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "reject_change"
+      ],
+      "majority": "reject_change",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "en",
+    "text": "Thank you for flagging the timetable. On what you could still claim: if teams develop against the whole bank with its outcomes and report their best score on that same bank, a high score only shows that the rule fits studies whose outcomes the team already knew. With a small bank and free choice of predictors and threshold, a team can reach a good Brier score by tuning alone. You could no longer say that the rule forecasts a study it has not seen, and that is the question the task asks (“can you tell from the published paper alone?”). The comparison with the base rate and the success criterion fixed at launch would also lose their meaning. So we would not make this change as proposed.\n\nAn arrangement that keeps the same small bank and your Monday/Friday timetable: before Monday, draw 8 studies at random and publish the bank without their replication outcomes. Teams develop against the rest of the bank with outcomes. On Friday each team freezes its rule as a tagged commit, then you reveal the 8 outcomes and compute the Brier score against the base rate. The study you name in each defence comes from the same 8, so you never have to prepare a new paper for a demonstration. A team that scores well under this arrangement has shown that its rule forecasts unseen studies. A team that fails to beat the base rate, and says so honestly, has produced exactly the respectable negative result you want to credit. Would you like Chiron to rewrite the brief on this basis?"
+  },
+  "teacher_note": null,
+  "rationale": "The teacher proposed to “publish the entire bank with the replication outcomes on Monday” and grade “their best score on that same bank”. That removes the brief's core check, where the teacher scores “studies the student never saw”, and it makes the launch-time success criterion meaningless, so the request is rejected on the held-out veto. The teacher themselves asked for “a different arrangement using the same small bank”, so the reply explains what a same-bank score would and would not show. It then offers a reserved-subset split that fits their timetable and removes the need to prepare new papers."
+}

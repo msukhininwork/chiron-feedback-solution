@@ -1,0 +1,65 @@
+{
+  "id": "ChironTest4-A03",
+  "course": "ChironTest4",
+  "lang": "en",
+  "feedback_segment": {
+    "general": [
+      "What I am missing in several places is an example of a perfectly respectable negative result.",
+      "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+      "For the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs."
+    ],
+    "item": [
+      "A03 / Wellbeing forecast — decline for the current group",
+      "The lab where I could have introduced the survey weights has been reassigned. This is a timetabling decision and the other project has already been announced.",
+      "Please close this one for this run. I would like to keep the brief on file for next year, but there is no revision to commission today."
+    ]
+  },
+  "teacher_stance": "decline",
+  "stance_quote": "Please close this one for this run. I would like to keep the brief on file for next year, but there is no revision to commission today.",
+  "requests": [],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": false
+  },
+  "feasibility_notes": "Declined for a timetabling reason: the lab slot needed to introduce ESS survey weights (check 3 relies on design weights) has been reassigned. Not a judgement on the brief itself.",
+  "decision": {
+    "version": 2,
+    "decision": "close_declined",
+    "addressee": "log",
+    "teacher_note_needed": false,
+    "pointer_only": false,
+    "per_request": [],
+    "feasibility": {
+      "status": "n/a"
+    },
+    "constraints_for_chiron": [],
+    "borderline": false,
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "close_declined"
+      ],
+      "majority": "close_declined",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "log",
+    "lang": "en",
+    "text": "Closed for this cohort: ChironTest4-A03 (Wellbeing forecaster, ESS) was declined by the teacher for a timetabling reason. The lab where survey weights would have been introduced has been reassigned, and the other project has already been announced. No revision has been commissioned. Keep the brief on file for next year, as the teacher asked (“I would like to keep the brief on file for next year”). When it is reused, check first that the course again has a slot to introduce ESS design weights, since check 3 depends on them."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher wrote “decline for the current group” and “there is no revision to commission today”, and the closing line confirms that “only the second item is closed for this cohort”. The reason is about the timetable (“The lab where I could have introduced the survey weights has been reassigned”), not about the brief's quality. So the case is closed as declined, and the brief is kept for next year."
+}

@@ -1,0 +1,58 @@
+{
+  "_note": "Вигаданий профіль для тестового. Реальні дані підтягуються з внутрішньої бази KSE / Moodle MCP.",
+  "teacher": {
+    "id": "T-03",
+    "field": "Соціологія, демографія",
+    "years_teaching": 4,
+    "discipline": {
+      "biglan_hard": 0.3,
+      "biglan_applied": 0.6,
+      "biglan_life": 1.0
+    }
+  },
+  "course": {
+    "code": "ChironTest3",
+    "title": "Society in Data",
+    "level": "BA, 2 рік",
+    "language": "uk",
+    "ects": 5.0,
+    "hours_per_credit": 30,
+    "weeks": 12,
+    "contact_hours_per_week": 3,
+    "students": 30,
+    "tas": 1,
+    "defense": {
+      "sessions_per_week": 1,
+      "minutes_per_session": 80
+    },
+    "compute": "Python/R, відкриті опитування",
+    "ai_policy": "AIAS-3"
+  },
+  "preferences": {
+    "chiron_principle_weights": {
+      "open_question": 1.3,
+      "reproducible": 0.9,
+      "held_out": 1.3,
+      "ai_work": 1.0,
+      "diverse_solutions": 1.0
+    },
+    "agent_weights": {
+      "workload": 1,
+      "structure": 1,
+      "chain": 0.8,
+      "quality": 1.2,
+      "integrity": 1,
+      "engagement": 1.2
+    }
+  },
+  "history": {
+    "overrides": [],
+    "feedback": {
+      "approved": 0,
+      "declined": 0,
+      "revised": 0,
+      "rejected_changes": 0,
+      "clarified": 0
+    }
+  }
+}

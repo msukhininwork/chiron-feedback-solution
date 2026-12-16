@@ -1,0 +1,191 @@
+{
+  "id": "ChironTest5-A06",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Витяг з обговорення з асистентом",
+      "Що з цього можна встигнути за пару? Прошу окремо відповісти на другий пункт, бо з першим ми й самі якось дамо раду."
+    ],
+    "item": [
+      "1. Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?",
+      "2. Із захистом поки не домовились. Маю одну пару на всіх. Я за те, щоб кожен на місці витягнув функцію з точкою і при мені отримав сертифікат. Асистент каже, що до останніх трьох ми так і не дійдемо. Пропонує розіслати ті ж приклади наперед і на парі тільки пройтися по готових сертифікатах.",
+      "Його аргумент — до того часу він уже прожене код на шести нових прикладах. З кодом згодна. Але в мене минулого року студент дуже добре пояснив готовий розв’язок, а коли я посунула точку на одиницю, навіть не знав, з чого почати."
+    ]
+  },
+  "teacher_stance": "question",
+  "stance_quote": "Що з цього можна встигнути за пару? Прошу окремо відповісти на другий пункт",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?",
+      "summary": "На початку умови показати на одній простій функції, як виглядає перший рядок сертифіката: точка, радіус і умови, за яких гарантовано однозначність.",
+      "type": "worked_example",
+      "clarity": 0.85,
+      "structural": false,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "One run produces a JSON record and a one-page certificate: the verdict, the certified radius, the chain of inequalities with every constant, the numerical inverse's error on the ball, the smallest colliding radius the breaker found"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Outputs: One run produces a JSON record and a one-page certificate: the verdict, the certified radius, the chain of inequalities with every constant",
+        "Data stays out: The reserved worked example and any rescaled or rotated version of it"
+      ],
+      "preserve": [
+        "the student's own choice of norm and bounding strategy (the example shows the format of the first line, not a strategy to copy)",
+        "the reserved worked example and the held-out maps stay out of the brief"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Асистент каже, що до останніх трьох ми так і не дійдемо. Пропонує розіслати ті ж приклади наперед і на парі тільки пройтися по готових сертифікатах.",
+      "summary": "Пропозиція асистента: розіслати приклади для захисту наперед, а на парі лише переглянути готові сертифікати.",
+      "type": "defense",
+      "clarity": 0.85,
+      "structural": true,
+      "coverage": "none",
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": -1,
+        "reproducible": 0,
+        "held_out": -2,
+        "ai_work": -1,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Defence: The teacher hands the student a new map and base point in the room, inside the scope and not among the held-out six; the student, with their own repository and no AI, runs the system on it, explains one constant in the resulting certificate by hand, changes the bounding strategy or the norm live",
+        "In the defence the student certifies a new map in the room without AI."
+      ],
+      "preserve": [
+        "a new map and base point handed out in the room, certified live without AI",
+        "the TA's run on six unseen maps after the deadline"
+      ],
+      "acceptable_alternative": "Лишити нову функцію з точкою, яку студент тягне на місці, але скоротити час біля викладачки: усі тягнуть картки на початку пари й паралельно запускають свої системи без ШІ; біля столу кожен лише пояснює один рядок сертифіката, а викладачка зсуває точку і студент перезапускає."
+    },
+    {
+      "id": "R3",
+      "quote": "Маю одну пару на всіх. Я за те, щоб кожен на місці витягнув функцію з точкою і при мені отримав сертифікат. ... Що з цього можна встигнути за пару?",
+      "summary": "Вмістити захист у одну пару на всю групу, зберігши нову функцію з точкою на місці й сертифікат, отриманий при викладачці.",
+      "type": "defense",
+      "clarity": 0.8,
+      "structural": true,
+      "coverage": "partial",
+      "already_in_proposal": {
+        "found": true,
+        "quote": "The teacher hands the student a new map and base point in the room, inside the scope and not among the held-out six; the student, with their own repository and no AI, runs the system on it"
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": -1,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "explains one constant in the resulting certificate by hand, changes the bounding strategy or the norm live, and says whether the result supports or weakens their thesis",
+        "A student who cannot certify the new map with their own system gets a reduced individual grade."
+      ],
+      "preserve": [
+        "every student gets an unseen map and base point in the room and certifies it with their own system without AI",
+        "one live change after the first certificate (the teacher moves the point), which is what caught last year's student",
+        "the TA's held-out run on six unseen maps"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility": {
+    "defense_minutes_per_student": null,
+    "defense_individual": true
+  },
+  "feasibility_notes": "Хвилини на захист у пропозиції не вказано. Профіль: 28 студентів, 1 пара 80 хв, 1 асистент. За оцінкою асистента, у поточному форматі не встигнуть останні троє (≈25 з 28, тобто бракує ~10% часу) — потрібне невелике скорочення частини біля столу, а не відмова від нової функції на місці.",
+  "decision": {
+    "version": 2,
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": true,
+    "pointer_only": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "zone": "green",
+        "risk": 0.0,
+        "gain": 1.0,
+        "coverage": "partial",
+        "why": "ризик 0.0, виграш 1.0; частково вже є в тексті",
+        "borderline": false
+      },
+      {
+        "request": "R2",
+        "verdict": "reject",
+        "zone": "red",
+        "risk": 4.7,
+        "gain": 0.0,
+        "coverage": "none",
+        "why": "вето: held_out",
+        "borderline": false
+      },
+      {
+        "request": "R3",
+        "verdict": "accept",
+        "zone": "yellow",
+        "risk": 1.5,
+        "gain": 0.0,
+        "coverage": "partial",
+        "why": "ризик 1.5, виграш 0.0; частково вже є в тексті",
+        "borderline": true
+      }
+    ],
+    "feasibility": {
+      "status": "red",
+      "available_min": 80,
+      "minutes_per_student_available": 2.9,
+      "constraint": "The brief sets no defence time; the teacher has 80 min for 28 students (~2.9 min each). Specify a defence format that fits, keeping the new-input check."
+    },
+    "constraints_for_chiron": [
+      "The brief sets no defence time; the teacher has 80 min for 28 students (~2.9 min each). Specify a defence format that fits, keeping the new-input check."
+    ],
+    "borderline": true,
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    },
+    "votes": {
+      "runs": [
+        "revise",
+        "revise",
+        "revise"
+      ],
+      "majority": "revise",
+      "confidence": 1.0,
+      "replaced_main": false
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: (R1) at the start of the brief, show on one simple function what the first line of a certificate looks like: around which point, in what radius and under which conditions the student guarantees uniqueness (the teacher notes she and the TA could manage this themselves, so keep it short). (R3) The defence must fit one class (80 minutes) for the whole group of 28, while each student still draws a map with a base point on the spot and gets the certificate in front of the teacher; at the current pace the TA expects the last three students not to be reached.\nChange: (R1) Add a short worked example right after the question paragraph: one simple map of R^2 (not the reserved worked example, not a rescaled or rotated version of it, not resembling a held-out map), showing only the certificate's first line in the form 'around a = ..., in the ball of radius r = ... in the ... norm, F is one-to-one, provided ...', and one sentence saying the student's own norm and bounding strategy determine these values. (R3) Rewrite the defence as a one-class format for 28 students: at the start every student draws a card with a new map and base point (inside the scope, not among the held-out six) and runs their own system on it without AI, in parallel; at the teacher's table (about 2.5 minutes each) the student shows the certificate's first line, explains one constant by hand, then the teacher moves the base point and the student reruns and says what changed. The TA can watch the parallel runs for AI use. Move 'changes the bounding strategy or the norm live' and the thesis question to the written reflection, or keep them only if time allows. State the time budget in minutes.\nConstraints: none from the engine (the proposal states no defence minutes); the format must fit 28 students in one 80-minute class with one TA.\nKeep: (yellow, R3) the live check on new input: every student gets an unseen map and base point in the room, certifies it with their own repository and no AI, and faces one live change (the moved point), because the teacher's example shows a student who explained a ready solution well and could not start once the point moved; the reduced individual grade for a student who cannot certify the new map; the TA's run on six unseen maps after the deadline with the independent script; the student's choice of norm, bounding strategy, class and falsifiable thesis; the AI log and weekly reflections.\n\nConstraints (added by engine):\n- The brief sets no defence time; the teacher has 80 min for 28 students (~2.9 min each). Specify a defence format that fits, keeping the new-input check."
+  },
+  "teacher_note": "Відповідь на другий пункт. Варіант асистента — розіслати ті ж приклади наперед і на парі лише пройтися по готових сертифікатах — ми не радимо: тоді на захисті не залишається жодної нової для студента функції, і перевіряється вміння пояснити готовий розв’язок, тобто якраз той випадок, який ви описали з минулого року. Прогін коду асистентом на шести нових прикладах лишається, але він перевіряє систему, а не те, чи розуміє її студент. Що встигнути за пару: на початку всі тягнуть картку з функцією і точкою й паралельно запускають свої системи без ШІ; біля вашого столу — близько 2,5 хв: перший рядок сертифіката, одна константа вручну, ви зсуваєте точку, студент перезапускає. Зміну норми чи стратегії і питання про тезу перенесемо в письмову рефлексію. Хірон перепише захист у такому форматі; приклад першого рядка сертифіката на простій функції теж додамо на початок умови.",
+  "rationale": "Викладачка просить окремо відповісти на другий пункт («Що з цього можна встигнути за пару?»): її позиція «кожен на місці витягнув функцію з точкою» вже є в пропозиції, але без бюджету часу, тому правку прийнято з умовою зберегти нову функцію на місці. Пропозиція асистента «розіслати ті ж приклади наперед» прибирає перевірку на нових прикладах на захисті (вето held_out), а аргумент викладачки про студента, який «навіть не знав, з чого почати», коли точку посунули, саме на неї й спирається. Приклад першого рядка сертифіката (пункт 1) прийнято як невелику правку, бо пропозиція описує сертифікат лише загально."
+}

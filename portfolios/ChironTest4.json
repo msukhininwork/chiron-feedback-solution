@@ -1,0 +1,58 @@
+{
+  "_note": "Вигаданий профіль для тестового. Реальні дані підтягуються з внутрішньої бази KSE / Moodle MCP.",
+  "teacher": {
+    "id": "T-04",
+    "field": "Психометрика",
+    "years_teaching": 12,
+    "discipline": {
+      "biglan_hard": 0.5,
+      "biglan_applied": 0.6,
+      "biglan_life": 1.0
+    }
+  },
+  "course": {
+    "code": "ChironTest4",
+    "title": "Behavioural Measurement",
+    "level": "MA, 1 рік",
+    "language": "en",
+    "ects": 6.0,
+    "hours_per_credit": 30,
+    "weeks": 16,
+    "contact_hours_per_week": 3,
+    "students": 18,
+    "tas": 1,
+    "defense": {
+      "sessions_per_week": 2,
+      "minutes_per_session": 80
+    },
+    "compute": "R/Python, відкриті дані психологічних досліджень",
+    "ai_policy": "AIAS-4"
+  },
+  "preferences": {
+    "chiron_principle_weights": {
+      "open_question": 1.0,
+      "reproducible": 1.2,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8
+    },
+    "agent_weights": {
+      "workload": 1,
+      "structure": 1,
+      "chain": 1,
+      "quality": 1.3,
+      "integrity": 1.2,
+      "engagement": 1
+    }
+  },
+  "history": {
+    "overrides": [],
+    "feedback": {
+      "approved": 0,
+      "declined": 0,
+      "revised": 0,
+      "rejected_changes": 0,
+      "clarified": 0
+    }
+  }
+}

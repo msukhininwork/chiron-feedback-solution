@@ -1,0 +1,79 @@
+{
+  "id": "ChironTest5-A03",
+  "course": "ChironTest5",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [],
+    "item": [
+      "A03 | рішення: повернути | причина: не збігається з тим, що я хотіла перевіряти в цій темі. Потрібно ще обговорити на кафедрі."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "рішення: повернути",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "причина: не збігається з тим, що я хотіла перевіряти в цій темі. Потрібно ще обговорити на кафедрі.",
+      "summary": "Переробити завдання так, щоб воно перевіряло те, що викладачка хоче перевіряти в темі про норми; що саме — не названо, рішення відкладено до обговорення на кафедрі.",
+      "type": "other",
+      "clarity": 0.3,
+      "structural": true,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "Verb: *bound*. At the end the student can bound one norm by another with the best constant, prove the bound and show where it breaks in infinite dimension",
+        "Extends Assignment 4 (6 points, released after Lecture 13, on norms and finite-dimensional compactness). Exact brief unknown: briefs not readable."
+      ],
+      "preserve": [
+        "held-out norm pairs chosen by the teacher after the deadline, with closed forms the student never sees",
+        "student's choice of matrix family, optimisation method and proofs",
+        "clean-clone re-run and AI log with verification table"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Профіль: 28 студентів, 1 захист на 80 хв; 10 хв на студента в пропозиції дають ~280 хв. Пропозиція сама визнає, що бриф Assignment 4 не читався («Exact brief unknown»), тож розбіжність із метою теми очікувана.",
+  "decision": {
+    "decision": "clarify",
+    "addressee": "teacher",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "clarify",
+        "risk": 0.0,
+        "gain": 0.0,
+        "why": "ясність 0.3 < 0.5"
+      }
+    ],
+    "weights": {
+      "open_question": 0.9,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.8,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "teacher",
+    "lang": "uk",
+    "text": "Дякуємо, завдання A03 поки не запускаємо. Одне питання, коли кафедра це обговорить: що саме ви хочете перевіряти в темі про норми цим завданням? Хірон не мав брифу Assignment 4, тому й міг промахнутися. Як тільки ви це опишете (навіть одним реченням або старим брифом), він переробить завдання під цю мету."
+  },
+  "teacher_note": null,
+  "rationale": "Викладачка повертає завдання, бо воно «не збігається з тим, що я хотіла перевіряти в цій темі», але не каже, що саме має перевірятися, і відкладає рішення: «Потрібно ще обговорити на кафедрі». Без цієї мети правку не сформулювати (ясність 0.3), тому ставимо одне питання про мету; пропозиція сама визнає, що бриф Assignment 4 не читався."
+}

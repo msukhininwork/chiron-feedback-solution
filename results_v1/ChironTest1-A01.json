@@ -1,0 +1,125 @@
+{
+  "id": "ChironTest1-A01",
+  "course": "ChironTest1",
+  "lang": "uk",
+  "feedback_segment": {
+    "general": [
+      "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента.",
+      "До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина».",
+      "Це трохи змінило мою думку про перші три пропозиції."
+    ],
+    "item": [
+      "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+      "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+      "Можу сама один раз прогнати її перед заняттям.",
+      "Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють.",
+      "Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту."
+    ]
+  },
+  "teacher_stance": "request",
+  "stance_quote": "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+  "requests": [
+    {
+      "id": "R1",
+      "quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють.",
+      "summary": "Додати маленьку стартову CPU-конфігурацію (датасет, суб'єкти, модель, кроки завантаження), яка за ~20 хвилин на звичайному ноутбуці дає один чесний leave-subject-out результат для людини, якої модель не бачила, і яку викладачка може прогнати сама перед першою парою.",
+      "type": "worked_example",
+      "clarity": 0.85,
+      "structural": false,
+      "already_in_proposal": {
+        "found": false,
+        "quote": ""
+      },
+      "deltas": {
+        "open_question": 0,
+        "reproducible": 1,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 0
+      },
+      "proposal_evidence": [
+        "MOABB motor imagery datasets that download and run inside one hour on free Colab CPU: BNCI2014_001 (BCI Competition IV 2a), BNCI2014_004 (IV 2b), Zhou2016, Weibo2014",
+        "All four runs finish inside one hour each on the reference environment (free Colab CPU unless the teacher names the T4)",
+        "Four to six (dataset, subject) pairs the student chooses from at least two datasets, each run across the declared grid, excluding the reserved worked example, run on every version.",
+        "A first framing that asks for every measure at once and cannot run inside the hour"
+      ],
+      "preserve": [
+        "Кожен студент сам обирає задачу, міру, сітку й критерії успіху та пре-реєструє їх у protocol.md і config/protocol.yaml",
+        "Чотири held-out пари, які викладач оголошує в дедлайн (щонайменше одна з датасету, якого студент не використовував), і повторний запуск з чистого Colab",
+        "Leakage guard і shuffled-label control",
+        "Захист на Practice 8 на held-out парі з живою зміною умови"
+      ],
+      "acceptable_alternative": null
+    },
+    {
+      "id": "R2",
+      "quote": "Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+      "summary": "Явно позначити стартову конфігурацію як розминку: вона не входить в eval set чи held-out і не може бути єдиною конфігурацією студента на захисті.",
+      "type": "defense",
+      "clarity": 0.9,
+      "structural": false,
+      "already_in_proposal": {
+        "found": true,
+        "quote": "The task, the models, the measures, the grid and the success criteria are the student's, written in config/protocol.yaml and protocol.md before the first checkpoint"
+      },
+      "deltas": {
+        "open_question": 1,
+        "reproducible": 0,
+        "held_out": 0,
+        "ai_work": 0,
+        "diverse_solutions": 1
+      },
+      "proposal_evidence": [
+        "The task, the models, the measures, the grid and the success criteria are the student's, written in config/protocol.yaml and protocol.md before the first checkpoint, amended only with a dated reason, and frozen at the deadline.",
+        "excluding the reserved worked example"
+      ],
+      "preserve": [
+        "Власна пре-реєстрована рамка кожного студента",
+        "Held-out пари обирає викладач після дедлайну"
+      ],
+      "acceptable_alternative": null
+    }
+  ],
+  "feasibility_notes": "Профіль: CPU-ноутбуки студентів без GPU; викладачка з асистенткою витратили ~40 хв лише на з’ясування, що завантажувати. Стартова конфігурація має вкладатися в ~20 хв на CPU разом із завантаженням даних (малий датасет на кшталт BNCI2014_001, кілька суб'єктів, легка модель типу CSP+LDA). Захист: 24 студенти на 2 сесії по 80 хв ≈ 6–7 хв на студента.",
+  "decision": {
+    "decision": "revise",
+    "addressee": "chiron",
+    "teacher_note_needed": false,
+    "per_request": [
+      {
+        "request": "R1",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.0,
+        "why": "ризик 0.0, виграш 1.0"
+      },
+      {
+        "request": "R2",
+        "verdict": "accept",
+        "risk": 0.0,
+        "gain": 1.7,
+        "why": "ризик 0.0, виграш 1.7; частково вже є в тексті — показати де"
+      }
+    ],
+    "weights": {
+      "open_question": 1.0,
+      "reproducible": 1.0,
+      "held_out": 1.5,
+      "ai_work": 0.8,
+      "diverse_solutions": 0.7,
+      "workload": 1.2
+    },
+    "thresholds": {
+      "clarity_min": 0.5,
+      "veto_delta": -2,
+      "risk_max": 2.5
+    }
+  },
+  "message": {
+    "to": "chiron",
+    "lang": "en",
+    "text": "Teacher asks: she will run the project if, at the first practice, the group can get at least one honest result for a person the model has never seen. She asks for a small starter configuration that runs on a CPU laptop, which she can run once herself before class; about 20 minutes is the target. She tried the student path on an ordinary laptop and spent about 40 minutes just working out what to download, what MOABB already provides and what 'a new person' means.\nChange: Add a short 'Starter run' section near the top: one small MOABB dataset (for example BNCI2014_001), a handful of subjects, one light decoder (for example CSP+LDA), one leave-one-subject-out score for a single unseen subject with the shuffled-label control, and the exact install and download commands. Give the expected download size and runtime on a CPU laptop, aiming for 20 minutes or less including the download. Spell out in one sentence what 'new person' means here (a subject whose trials never enter training). Mark the starter config as a warm-up: it is not an eval pair, not a held-out input and not a valid defence configuration.\nConstraints: Do not give every student the starter config as their protocol. The task, measures, grid and success criteria stay each student's own and pre-registered. Do not take the starter subject from the pool the teacher draws held-out pairs from, or reserve it explicitly. Do not quote runtimes or accuracies from memory; mark them as estimates to be confirmed by the teacher's own dry run.\nKeep: The pre-registration in protocol.md and config/protocol.yaml, the leakage guard and shuffled-label control, the four held-out pairs released at the deadline (one from a dataset the student did not use), the clean-Colab re-run, the Practice 8 live defence with a predicted change, and the reserved worked example."
+  },
+  "teacher_note": null,
+  "rationale": "The teacher conditionally approves ('Я готова дати цей проєкт, якщо...') and asks for one concrete addition: a small CPU starter configuration ('Якщо вкладаємось у 20 хвилин — супер'). Adding it changes no checking mechanics, and the held-out pairs released after the deadline stay as they are. Her own constraint ('Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту') matches the proposal's student-owned pre-registration, so both requests were accepted and go to Chiron as one revision."
+}
